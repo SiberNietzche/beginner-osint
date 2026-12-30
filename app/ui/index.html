@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Beginner OSINT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<header class="top">
+  <h1><img src="art/mark.svg" alt="">Beginner OSINT</h1>
+  <nav class="keys" aria-label="Bölümler"><button id="back" class="key" aria-current="page">Yeni arama</button><button id="casesOpen" class="key">Vakalarım</button><button id="tgOpen" class="key" title="Herkese açık bir Telegram kanalında ara">Telegram</button><button id="netOpen" class="key" title="IP adresi veya alan adının açık kayıtlarına bak">IP ve alan adı</button></nav>
+  <div class="engine">
+    <span id="update" role="status"></span>
+    <button id="install" class="primary" hidden>Şimdi kur</button>
+    <details class="menu" id="engineMenu"><summary id="engine">Motor yükleniyor</summary><div>
+      <button id="check" class="quiet">Güncelleme denetle</button>
+      <button id="rollback" class="quiet" hidden></button>
+      <label title="Yeni motor sürümleri doğrulanıp kendiliğinden kurulur"><input type="checkbox" id="auto"> Otomatik güncelle</label>
+      <p class="why">Güvenlik için kapalı gelir. Açarsan yeni motor sürümleri PyPI'dan indirilir ve sana sorulmadan bu bilgisayarda çalışır. Kapalıyken "Güncelleme denetle" ile kendin kurabilirsin. Çok eski motor bazı sitelerde yanlış sonuç verebilir.</p>
+    </div></details>
+    <select id="lang" class="lang" aria-label="Dil / Language / Ziman"><option value="tr">Türkçe</option><option value="en">English</option><option value="ku">Kurdî</option></select>
+    <button id="guide" class="quiet">Rehber</button><button id="about" class="quiet">Hakkında</button>
+  </div>
+</header>
+
+<form id="home">
+  <div class="steps">
+    <section>
+      <h2><span>1</span>Ne arıyorsun?</h2>
+      <div class="kinds" role="radiogroup" aria-label="Arama türü">
+        <label><input type="radio" name="kind" value="username" checked><img src="art/user.svg" alt="">Kullanıcı adı</label>
+        <label><input type="radio" name="kind" value="name"><img src="art/search.svg" alt="">Ad soyad</label>
+        <label><input type="radio" name="kind" value="email"><img src="art/message.svg" alt="">E-posta</label>
+        <label><input type="radio" name="kind" value="phone"><img src="art/phone.svg" alt="">Telefon</label>
+      </div>
+      <label for="query" class="sr">Aranacak değer</label>
+      <input id="query" autocomplete="off" spellcheck="false" maxlength="254" placeholder="ornek_kullanici">
+      <p id="kindHelp" class="help"></p>
+      <div id="aliases" hidden></div>
+      <p id="rarity" class="help" hidden></p>
+    </section>
+    <section>
+      <h2><span>2</span>Nerede arayalım?</h2>
+      <div class="scopes" role="radiogroup" aria-label="Arama kapsamı">
+        <label><input type="radio" name="scope" value="platform" checked><img src="art/target.svg" alt=""><b>Tek platform</b><small>Seçtiğin platformun bağlantıları. Diğer sitelere istek gitmez.</small></label>
+        <label><input type="radio" name="scope" value="category"><img src="art/category.svg" alt=""><b>Kategori</b><small>Oyun, müzik, yazılım gibi bir alandaki siteler.</small></label>
+        <label><input type="radio" name="scope" value="all"><img src="art/globe.svg" alt=""><b>Her yer</b><small>Bütün katalog. En geniş, en yavaş arama.</small></label>
+      </div>
+      <p id="scopeTrade" class="trade"></p>
+      <div id="platformPick">
+        <div class="find"><input id="platformFilter" placeholder="Platform veya site adı ara" aria-label="Platform ara">
+          <select id="platformCategory" aria-label="Kategoriye göre daralt"><option value="">Öne çıkanlar</option></select></div>
+        <div id="picked"></div>
+        <div id="platforms" class="platforms"></div>
+        <p id="platformNote" class="help"></p>
+      </div>
+      <div id="categoryPick" class="cats" hidden></div>
+      <div id="depthPick" class="depth" hidden>
+        <label id="fastDepth"><input type="radio" name="depth" value="fast" checked><b>En bilinen 300 kontrol</b><small class="pro">Yaklaşık bir dakikada biter.</small><small class="con">Az bilinen siteler atlanır.</small></label>
+        <label><input type="radio" name="depth" value="full"><b>Hepsi</b><small class="pro">Hiçbir siteyi atlamaz.</small><small class="con" id="fullCost">Uzun sürer, daha çok hata ve yanlış eşleşme verir.</small></label>
+        <label id="wideDepth"><input type="radio" name="depth" value="wide"><b>Geniş arama</b><small class="pro" id="wideGain"></small><small class="con" id="wideCost"></small></label>
+      </div>
+    </section>
+    <section>
+      <h2><span>3</span>Nasıl arayalım?</h2>
+      <p class="help">Emin değilsen dokunma, hazır ayarlar çoğu arama için uygundur.</p>
+      <div class="options">
+        <div class="option"><label for="pace"><b>Tempo</b></label><select id="pace"><option value="30">Sakin</option><option value="60" selected>Dengeli</option><option value="100">Hızlı</option></select>
+          <p>Aynı anda kaç siteye sorulacağı.</p><small class="pro">Sakin tempoda daha az zaman aşımı olur.</small><small class="con">Hızlı tempoda siteler seni engelleyebilir.</small></div>
+        <label class="option" id="deepOption"><b>Profilleri ayrıntılı oku</b><input type="checkbox" id="deep" checked><p>Bulunan sayfaları açıp biyografi, bağlantı ve GitHub bilgilerini alır, profil fotoğraflarını karşılaştırır. Bluesky ve Steam'de önceki adları gösterir.</p><small class="pro">Daha çok ayrıntı verir, aynı fotoğrafı kullanan hesapları gösterir.</small><small class="con">Her bulguya birkaç istek daha gider.</small></label>
+        <label class="option"><b>Yanlış eşleşmeyi sına</b><input type="checkbox" id="verify"><p>Aynı kontrolü uydurma bir adla da dener.</p><small class="pro">Her ada "var" diyen siteleri ayıklar.</small><small class="con">İstek sayısı iki katına çıkabilir.</small></label>
+        <label class="option"><b>Bağlantıları izle</b><input type="checkbox" id="recursive"><p>Bulunan profillerde geçen yeni kullanıcı adlarını da arar.</p><small class="pro">Aynı kişinin başka adlarını yakalayabilir.</small><small class="con">Başka insanlara sapabilir ve süreyi katlar.</small></label>
+        <label class="option"><b>Tor üzerinden</b><input type="checkbox" id="tor"><p>İstekleri Tor ağından geçirir. Tor'un 9050 kapısında açık olması gerekir.</p><small class="pro">Siteler senin IP adresini görmez.</small><small class="con">Yavaştır, birçok site Tor'u engeller.</small></label>
+        <label class="option" id="nsfwOption"><b>Yetişkin siteleri</b><input type="checkbox" id="nsfw"><p>18 yaş üstü siteleri de kapsama alır.</p><small class="pro">Kapsamı genişletir.</small><small class="con">Hassas sonuç çıkarabilir, dikkatli yorumla.</small></label>
+      </div>
+    </section>
+  </div>
+  <aside class="summary">
+    <img class="hero" src="art/hero.svg" alt="">
+    <div class="brief"><h2 id="briefTitle">Aramaya hazır</h2><p id="briefText"></p><p id="problem" role="alert"></p><button id="start" class="primary">Taramayı başlat</button></div>
+  </aside>
+</form>
+
+<main id="scan">
+  <section class="results" aria-label="Bulgular">
+    <div class="tabs" role="tablist">
+      <button role="tab" type="button" data-tab="found" aria-selected="true">Bulgular</button>
+      <button role="tab" type="button" data-tab="problem" aria-selected="false">Sonuçsuz</button>
+      <button role="tab" type="button" data-tab="all" aria-selected="false">Tümü</button>
+      <button role="tab" type="button" data-tab="log" aria-selected="false">Canlı akış</button>
+    </div>
+    <p id="tabHelp" class="help"></p>
+    <input id="filter" placeholder="Sitelerde süz" aria-label="Sitelerde süz">
+    <div id="list" tabindex="0"><div id="spacer"></div><p id="empty"></p></div>
+    <pre id="log" hidden></pre>
+    <div class="export case">
+      <button id="saveCase" type="button" class="primary" disabled>Vakayı kaydet</button>
+      <span id="caseState" role="status">Kaydetmezsen program kapanınca sonuçlar silinir.</span>
+    </div>
+    <div class="export">
+      <label>Rapor <select id="format"><option value="html">HTML, tarayıcıda okunur</option><option value="pdf">PDF, paylaşmak için</option><option value="csv">CSV, Excel için</option><option value="json">JSON, programlar için</option><option value="graph-html">İlişki grafiği</option></select></label>
+      <button id="export" type="button" disabled>Raporu kaydet</button>
+      <label><input type="checkbox" id="everything"> Eşleşmeyenleri de ekle</label>
+      <span id="saved" role="status"></span>
+    </div>
+  </section>
+  <section class="stage">
+    <div class="status">
+      <p id="state" role="status"></p>
+      <div class="controls"><button id="insightOpen" type="button" hidden>Karşılaştırma</button><button id="pause" type="button" hidden>Duraklat</button><button id="stop" type="button" hidden>Durdur</button></div>
+      <dl id="counts"></dl>
+      <p id="botNotice" class="bot" role="alert" hidden></p>
+    </div>
+    <div id="map"><canvas id="canvas"></canvas><div id="links" hidden></div></div>
+    <article id="detail" hidden></article>
+  </section>
+</main>
+
+<dialog id="terms">
+  <select id="termsLang" class="lang" aria-label="Dil / Language / Ziman"><option value="tr">Türkçe</option><option value="en">English</option><option value="ku">Kurdî</option></select>
+  <h2>Yalnızca yetkin olan aramalar için</h2>
+  <p>Bu araç herkese açık kaynaklarda iz arar. Kendi hesapların, izin aldığın kişiler ya da yetkilendirilmiş bir araştırma için kullan.</p>
+  <ul>
+    <li>Taciz, takip, ifşa ve kimlik avı için kullanma.</li>
+    <li>KVKK, GDPR ve sitelerin kullanım koşulları senin sorumluluğundadır.</li>
+    <li>Eşleşme, hesabın o kişiye ait olduğunu kanıtlamaz. Sonucu kaynağında doğrula.</li>
+    <li>Hesap sahibine bildirim gönderebilen kontroller bu arayüzde kapalıdır.</li>
+    <li>Otomatik güncelleme güvenlik için kapalıdır. Üstteki "Motor" menüsünden elle denetleyebilir veya açabilirsin.</li>
+  </ul>
+  <label><input type="checkbox" id="agree"> Okudum, yalnızca yasal ve etik amaçla kullanacağım.</label>
+  <button id="accept" class="primary" disabled>Kabul et ve başla</button>
+</dialog>
+<dialog id="caseName">
+  <form id="caseForm"><h2>Vakayı kaydet</h2>
+  <p id="caseWhy" class="help"></p>
+  <label for="caseTitle">Vaka adı</label><input id="caseTitle" maxlength="80" autocomplete="off">
+  <p class="help">Sonuçlar, kararlar, notlar ve kanıtlar yalnızca bu bilgisayarda, şifrelenmeden saklanır. Kaydettikten sonra yaptığın değişiklikler kendiliğinden eklenir.</p>
+  <p id="caseError" class="warning" role="alert"></p>
+  <div class="actions"><button class="primary">Vakayı kaydet</button><button type="button" data-close>Vazgeç</button></div></form>
+</dialog>
+<dialog id="casesBox" class="wide">
+  <h2>Vakalarım</h2>
+  <p id="casesNote" class="help" role="status"></p>
+  <div id="caseList"></div>
+  <button data-close>Kapat</button>
+</dialog>
+<dialog id="closeBox">
+  <h2>Sonuçlar kaydedilmedi</h2>
+  <p>Programı şimdi kapatırsan bu aramanın sonuçları, kararların ve notların silinir.</p>
+  <div class="actions"><button id="closeSave" class="primary">Vakayı kaydet</button><button id="closeAnyway">Kaydetmeden kapat</button><button data-close>Programa dön</button></div>
+</dialog>
+<dialog id="tgBox" class="wide">
+  <form id="tgForm"><h2>Telegram kanalında ara</h2>
+  <p class="help">Herkese açık bir kanalın gönderilerinde kelime, ad veya numara arar. Hesap gerekmez, kanal sahibine bildirim gitmez. Özel gruplar ve kişisel sohbetler aranamaz. Telegram yakın eşleşmeleri de gösterebilir.</p>
+  <div class="tgFields"><label>Kanal<input id="tgChannel" placeholder="@kanal veya t.me/kanal" autocomplete="off" spellcheck="false"></label><label>Aranacak<input id="tgWords" maxlength="200" placeholder="kelime, ad veya numara" autocomplete="off"></label></div>
+  <label><input type="checkbox" id="tgTor"> Tor üzerinden ara</label>
+  <div class="actions"><button id="tgGo" class="primary">Kanalda ara</button><button type="button" data-close>Kapat</button></div></form>
+  <p id="tgNote" role="status"></p>
+  <div id="tgList"></div>
+  <button id="tgMore" hidden>Daha eski gönderilerde ara</button>
+</dialog>
+<dialog id="insightBox" class="wide">
+  <h2>Karşılaştırma</h2>
+  <p class="help">Bulgular birbiriyle karşılaştırıldı, bunun için hiçbir siteye istek gönderilmedi. "İlgisiz" dediklerin katılmaz. Buradakiler ipucudur, kimlik kanıtı değildir.</p>
+  <p id="insightNote" class="warning" hidden></p>
+  <div id="insightList"></div>
+  <button data-close>Kapat</button>
+</dialog>
+<dialog id="netBox" class="wide">
+  <form id="netForm"><h2>IP ve alan adı</h2>
+  <p class="help">Bir IP adresinin veya alan adının açık kayıtlarını gösterir: kayıtlı kurum, ağ, DNS, sertifikalar. Hedefe bağlanmaz ve tarama yapmaz. Yazdığın değer bu kayıtları tutan hizmetlere gönderilir. IP adresi bir kişinin adını veya evini göstermez.</p>
+  <div class="tgFields"><label>IP adresi, ağ aralığı veya alan adı<input id="netQuery" maxlength="300" placeholder="8.8.8.8 veya ornek.com" autocomplete="off" spellcheck="false"></label></div>
+  <label><input type="checkbox" id="netTor"> Tor üzerinden sor</label>
+  <div class="actions"><button id="netGo" class="primary">Kayıtlara bak</button><button id="netCopy" type="button" hidden>Sonucu kopyala</button><button type="button" data-close>Kapat</button></div></form>
+  <details id="ipText"><summary>IP adresini bilmiyorum: e-posta başlığından veya metinden bul</summary>
+    <p class="help">Sana gelen bir postanın başlığını ya da kendi sunucunun, modeminin kaydını yapıştır. Metin yalnızca bu bilgisayarda okunur, hiçbir yere gönderilmez.</p>
+    <ul class="help"><li>Gmail: postayı aç, üç nokta, "Orijinali göster", "Panoya kopyala".</li><li>Outlook (web): postayı aç, üç nokta, "Görüntüle", "İleti kaynağını görüntüle".</li><li>Gmail ve Outlook gibi hizmetler gönderenin IP'sini çoğunlukla gizler. O zaman yalnızca posta sunucusu görünür.</li></ul>
+    <textarea id="ipPaste" rows="6" spellcheck="false" aria-label="E-posta başlığı veya metin" placeholder="Received: from ... veya herhangi bir metin"></textarea>
+    <div class="actions"><button id="ipFind" type="button" class="primary">IP adreslerini bul</button><button id="ipClear" type="button">Temizle</button></div>
+  </details>
+  <p id="netNote" role="status"></p>
+  <div id="netList"></div>
+</dialog>
+<dialog id="guideBox">
+  <h2>Yeni başlayanlar için rehber</h2>
+  <p>Her ekranı görsellerle adım adım anlatan geniş bir kılavuz da var. İnternet gerektirmez.</p>
+  <p><button id="fullGuide" class="primary">Görsel kılavuzu aç</button></p>
+  <h3>İyi bir arama</h3>
+  <ol><li>Tanıdığın tek bir platformla başla ve profili doğrula.</li><li>Aynı adı ilgili kategoride ara.</li><li>Gerekirse her yerde ara ve bulguları tek tek incele.</li></ol>
+  <h3>Sonuçların anlamı</h3>
+  <dl>
+    <dt class="hit">Bulundu</dt><dd>Site bu ad için bir hesap bildirdi. Aynı adı başka biri de almış olabilir.</dd>
+    <dt class="hit">İncele</dt><dd>Kanıt zayıf. Sayfayı açmadan güvenme.</dd>
+    <dt>Eşleşme yok</dt><dd>Bu kontrol hesap görmedi. Hesap gizli veya silinmiş olabilir.</dd>
+    <dt class="bad">Bot koruması</dt><dd>Site otomatik istekleri durdurdu. Program korumayı aşmaz; sayfayı açıp doğrulamayı elle geçmelisin.</dd>
+    <dt class="bad">Hata, engel, belirsiz</dt><dd>Site yanıt vermedi. Hesabın olmadığı anlamına gelmez.</dd>
+  </dl>
+  <h3>Aynı kişi mi?</h3>
+  <p>Tek bir ortak ad yetmez. Fotoğraf, biyografi, konum, dil, bağlantılar ve açılış tarihi gibi en az iki bağımsız bilginin uyuşmasını bekle.</p>
+  <p>"Karşılaştırma" düğmesi birbirine bağlantı veren profilleri, çelişen ad ve konumları, tarih sırasını gösterir. İki profilin karşılıklı bağlantı vermesi güçlü bir ipucudur. Tek yönlü bağlantı zayıftır, çünkü herkes herkese bağlantı verebilir.</p>
+  <h3>Ad soyad ile arama</h3>
+  <p>Program addan olası kullanıcı adları türetir, sen aranacakları seçersin. Bulunan hesap aynı adı taşıyan bambaşka biri olabilir. Bu yüzden her bulguyu ikinci bir bilgiyle doğrula.</p>
+  <h3>Vaka ve kanıt</h3>
+  <p>"Vakayı kaydet" ile sonuçları saklar, sonra "Vakalarım"dan sürdürürsün. "Kanıt sakla" bir sayfanın o anki kopyasını, görüntüsünü ve SHA-256 özetini vakaya ekler. Özet, dosyanın sonradan değişip değişmediğini gösterir; sayfadaki bilginin doğru olduğunu göstermez.</p>
+  <h3>IP adresi</h3>
+  <p>Kullanıcı adından veya telefondan IP adresi veren açık bir kaynak yoktur. Sana gelen postanın başlığında veya kendi kayıtlarında geçen adresleri "IP ve alan adı" bölümünde çıkarabilirsin. IP bir kişiyi değil bir bağlantıyı gösterir. Suç şüphesinde kaydı sakla, sahibini sağlayıcıdan savcılık sorabilir.</p>
+  <h3>Telefon numarası</h3>
+  <p>Numara sahibinin adını veya konumunu veren güvenilir bir açık kaynak yoktur. Bazı sitelerin gösterdiği harita iğnesi yalnızca ülkenin orta noktasıdır. İşletme ve kurum numaralarında ad ve adres bulunabilir.</p>
+  <button data-close>Kapat</button>
+</dialog>
+<dialog id="aboutBox">
+  <h2>Beginner OSINT</h2>
+  <p>OSINT Experts Society'nin Consensus motoru için hazırlanmış, resmî olmayan bir arayüz. Değiştirilmiş sürümdür.</p>
+  <p>GPL-3.0-or-later ile lisanslıdır ve hiçbir garanti verilmez. Bu lisansın koşullarıyla dağıtabilirsin. Lisans ve üçüncü taraf bildirimleri program klasöründedir. Geniş arama listesi Maigret projesinden (MIT) sınanarak alındı. İşletme kayıtları OpenStreetMap katkıda bulunanlarındandır (ODbL). Karşılaştırma, ad yaygınlığı, e-posta dizinleri ve IP bölümü Lattice projesinden (Apache-2.0) uyarlandı.</p>
+  <h3>Görüş ve önerileriniz için</h3>
+  <div class="links"><button data-link="https://x.com/seyfi_polat21" title="https://x.com/seyfi_polat21">X: @seyfi_polat21</button></div>
+  <h3>Sosyal medya</h3>
+  <div class="links"><button data-link="https://cybergah.com/tr/" title="https://cybergah.com/tr/">Resmî site</button><button data-link="https://x.com/cyberagent2112" title="https://x.com/cyberagent2112">X</button><button data-link="https://www.youtube.com/@cybergah" title="https://www.youtube.com/@cybergah">YouTube</button><button data-link="https://www.instagram.com/cybergahnet/" title="https://www.instagram.com/cybergahnet/">Instagram</button><button data-link="https://www.tiktok.com/@cybergahmedya?lang=tr-TR" title="https://www.tiktok.com/@cybergahmedya?lang=tr-TR">TikTok</button><button data-link="https://t.me/cybergahsohbet" title="https://t.me/cybergahsohbet">Telegram sohbet</button><button data-link="https://t.me/cybergahcom" title="https://t.me/cybergahcom">Telegram kanalı</button></div>
+  <button id="source" class="quiet">Motorun kaynak kodu</button> <button data-close>Kapat</button>
+</dialog>
+<script src="lang.js"></script>
+<script src="i18n.js"></script>
+<script src="platforms.js"></script>
+<script src="names.js"></script>
+<script src="words.js"></script>
+<script src="rarity.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

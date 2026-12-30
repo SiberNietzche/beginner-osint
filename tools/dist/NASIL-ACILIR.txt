@@ -1,0 +1,31 @@
+BEGINNER OSINT
+
+== TÜRKÇE ==
+Windows : ZIP'e sağ tıkla, "Tümünü ayıkla". Çıkan klasörde BeginnerOSINT.exe dosyasına çift tıkla.
+          Mavi uyarı çıkarsa: Ek bilgi > Yine de çalıştır.
+macOS   : "Beginner OSINT.command" dosyasına çift tıkla. Engellenirse: Sistem Ayarları > Gizlilik ve Güvenlik > Yine de Aç.
+          İlk açılış internet ister ve birkaç dakika sürebilir.
+Ubuntu, Debian, Mint : .deb dosyasına çift tıkla, kur, menüden "Beginner OSINT"i aç.
+Diğer Linux          : klasördeki kur.sh dosyasını bir kez çalıştır (sh kur.sh), sonra menüden aç.
+Uyarıları yalnızca dosyayı resmî sayfadan indirdiysen geç.
+Otomatik güncelleme güvenlik için kapalıdır. "Motor" menüsünden "Güncelleme denetle" ile kendin kurarsın.
+
+== ENGLISH ==
+Windows : right-click the ZIP, "Extract All". In the new folder, double-click BeginnerOSINT.exe.
+          If a blue warning appears: More info > Run anyway.
+macOS   : double-click "Beginner OSINT.command". If blocked: System Settings > Privacy & Security > Open Anyway.
+          The first start needs the internet and can take a few minutes.
+Ubuntu, Debian, Mint : double-click the .deb file, install it, open "Beginner OSINT" from the menu.
+Other Linux          : run kur.sh in the folder once (sh kur.sh), then open it from the menu.
+Pass the warnings only if you downloaded the file from the official page.
+Automatic updates are off for security. Install them yourself with "Check for updates" in the "Engine" menu.
+
+== KURDÎ ==
+Windows : li ser ZIPê rast-klîk bike, "Extract All". Di peldanka nû de du caran li BeginnerOSINT.exe bitikîne.
+          Heke hişyariya şîn derkeve: More info > Run anyway.
+macOS   : du caran li "Beginner OSINT.command" bitikîne. Heke were astengkirin: System Settings > Privacy & Security > Open Anyway.
+          Vekirina yekem înternetê dixwaze û dikare çend deqeyan bidome.
+Ubuntu, Debian, Mint : du caran li pelê .deb bitikîne, saz bike, ji menuyê "Beginner OSINT" veke.
+Linuxên din          : kur.sh ê di peldankê de carekê bixebitîne (sh kur.sh), paşê ji menuyê veke.
+Hişyariyan tenê heke te pel ji rûpela fermî daxistibe derbas bike.
+Nûkirina xweber ji bo ewlehiyê girtî ye. Ji menuya "Motor" bi "Li nûkirinê binêre" bi xwe saz bike.

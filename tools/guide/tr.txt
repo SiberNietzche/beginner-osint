@@ -1,0 +1,222 @@
+@title Beginner OSINT Kullanım Kılavuzu
+@lead Kullanıcı adı, ad soyad, e-posta, telefon, IP ve alan adı için açık kaynak araştırması. Her ekran görselle ve numaralı açıklamayla anlatılır.
+@note Görsellerdeki bütün hesaplar, adresler ve sonuçlar uydurma örnek veridir.
+@toc İçindekiler
+@steps Adım adım
+@flow Ara|Ne ve nerede|İncele|Sayfayı aç|Doğrula|İkinci bilgi|Kaydet|Vaka ve rapor
+## open|Programı açma
+= Windows | ZIP'e sağ tıkla, "Tümünü ayıkla"yı seç. Çıkan klasörde BeginnerOSINT dosyasına çift tıkla. Mavi uyarı çıkarsa "Ek bilgi", sonra "Yine de çalıştır".
+= macOS | ZIP'i aç, "Beginner OSINT.command" dosyasına çift tıkla. Mac engellerse Sistem Ayarları, Gizlilik ve Güvenlik bölümünde "Yine de Aç"a bas. İlk açılış gerekenleri indirir ve birkaç dakika sürebilir.
+= Ubuntu, Debian, Mint | .deb dosyasına çift tıkla ve kur. Program uygulama menüsünde "Beginner OSINT" adıyla çıkar.
+= Diğer Linux | .tar.gz dosyasını çıkar, klasördeki kur.sh dosyasını bir kez çalıştır. Program uygulama menüsüne eklenir.
+! Uyarıyı yalnızca dosyayı resmî sayfadan indirdiysen geç. Başkasından gelen kopyayı açma.
+## start|İlk açılış ve dil
+Program ilk açıldığında kullanım koşullarını gösterir. Onaylamadan arama yapılamaz.
+!terms
+* Arayüz dilini seç: Türkçe, English veya Kurdî.
+* Koşulları okuyup onay düğmesini aç.
+* "Kabul et ve başla" ile programa gir.
+> Dili sonradan üst çubuktan değiştirebilirsin. Sonuçların silinmez, seçim hatırlanır.
+## home|Ana ekran
+Arama üç soruyla kurulur: ne arıyorsun, nerede arayalım, nasıl arayalım.
+!home
+* Bölümler: yeni arama, kayıtlı vakalar, Telegram kanalında arama, IP ve alan adı.
+* Güncelleme durumu, motor menüsü, dil, rehber ve hakkında.
+* Aradığın bilginin türü.
+* Aranacak değer. Altında, kullanıcı adının ne kadar ayırt edici olduğu yazar.
+* Aramanın kapsamı.
+* Platform listesi. Yanındaki sayı, o platformda kaç kontrol olduğunu gösterir.
+* Taramayı başlatır. Üstünde kaç kontrol yapılacağı ve tahmini süre yazar.
+- "Kullanıcı adı"nı seç ve adı yaz. Başına @ koyman gerekmez.
+- Kapsamı seç. İlk denemede "Tek platform" en kolayıdır.
+- "Taramayı başlat"a bas.
+## platform|Tek platformda arama
+Yalnızca seçtiğin platformların kontrolleri çalışır, diğer sitelere istek gitmez. Hızlıdır ve sonucu okumak kolaydır.
+!platform
+* Platform veya site adını yazarak listeyi daralt.
+* Listeyi kategoriye göre süz.
+* Seçtiklerin. Kaldırmak için üzerine tıkla.
+* Eklemek için tıkla. En çok 50 platform seçebilirsin.
+> "yalnızca bağlantı" yazan platformlarda otomatik kontrol yoktur. Program sana elle açacağın bağlantıları hazırlar.
+## scope|Kategori ve her yer
+Kategori, bir alandaki bütün siteleri tarar. "Her yer" bütün kataloğu kapsar.
+!category
+* "Kategori"yi seç.
+* Alanı seç. Altındaki sayı kontrol sayısıdır.
+Kapsam büyükse program derinliği de sorar:
+!all
+* En bilinen 300 kontrol: yaklaşık bir dakika. Çoğu arama için yeterlidir.
+* Hepsi: hiçbir siteyi atlamaz, uzun sürer.
+* Geniş arama: binlerce forum ve topluluk sitesi ekler.
+* Başlatmadan önce toplam kontrol sayısına ve süreye buradan bak.
+## name|Ad soyad ile arama
+Program ad ve soyaddan olası kullanıcı adları türetir. Hangilerinin aranacağını sen seçersin.
+!name
+* "Ad soyad"ı seç.
+* Adı yaz. İstersen doğum yılını ekle.
+* Aranacak adları işaretle, en çok 8.
+* Kaç adın aranacağı burada görünür.
+! Bulunan hesap aynı adı taşıyan bambaşka biri olabilir. Her bulguyu ikinci bir bilgiyle doğrula.
+## email|E-posta ile arama
+Adresle açılmış hesaplara, açık anahtar dizinlerine ve ORCID'e bakılır. Adres sahibine bildirim gönderebilen kontroller kapalıdır.
+!email
+* "E-posta"yı seç.
+* Adresi tam yaz.
+* Bu arama türünün kısa açıklaması.
+* Yapılacak kontrol sayısı ve süre.
+> Anahtar ve ORCID dizinlerine yalnızca "Her yer" kapsamında bakılır.
+## phone|Telefon numarası
+Numarayı + ve ülke koduyla yaz. Tarama bitince "Numara kartı" açılır.
+!phone
+* Numaradan kesin bilinenler: geçerlilik, ülke, hat türü.
+* Web'de yayımlanmış bilgiyi bulmak için izlenecek sıra.
+* Numarayı farklı yazılışlarıyla arayan arama motorları.
+- Bir arama motoru düğmesine bas ve açılan pencerede ilgili sonucu aç.
+- Programa dönüp "Açık sayfadaki bilgiyi al"a bas.
+- Eklenen bilgiyi kaynağında doğrula.
+! Numara sahibinin adını veya konumunu veren güvenilir bir açık kaynak yoktur. Sitelerdeki harita iğnesi yalnızca ülkenin orta noktasıdır.
+## options|Arama ayarları
+Hazır ayarlar çoğu arama için uygundur. Her seçeneğin artısı ve eksisi yanında yazar.
+!options
+* Tempo: aynı anda kaç siteye sorulacağı. Çok engel görürsen "Sakin"i seç.
+* Profilleri ayrıntılı oku: biyografi, bağlantı ve eski adları toplar, profil görsellerini karşılaştırır.
+* Yanlış eşleşmeyi sına: aynı kontrolü uydurma bir adla da dener.
+* Bağlantıları izle: profillerde geçen yeni adları da arar.
+* Tor üzerinden: siteler IP adresini görmez. Tor'un 9050 kapısında açık olması gerekir.
+* Yetişkin siteleri: 18 yaş üstü siteleri de ekler. Yalnızca "Her yer" kapsamında görünür.
+## running|Tarama sürerken
+Sonuçlar geldikçe sol listeye ve haritaya eklenir.
+!running
+* İlerleme.
+* Canlı sayılar: bulunan, incelenecek, eşleşmeyen, yanıt vermeyen.
+* Harita: ortada aradığın değer, çevresinde bulgular, dış halkada bütün kontroller.
+* Taramayı durdurur. O ana kadarki sonuçlar kalır. Yanındaki düğme duraklatır.
+* "Canlı akış" sekmesi yapılan kontrolleri satır satır gösterir.
+= Altın | Bulgu
+= Kırmızı | Hata, engel veya hız sınırı
+= Kahverengi | Eşleşme yok
+## results|Sonuç ekranı
+Tarama bitince önce "Bulgular" sekmesine bak. Ayrıntısı çok olanlar üsttedir.
+!results
+* Sekmeler: bulgular, sonuçsuz, tümü, canlı akış.
+* Site adına veya adrese göre süz.
+* Bulgular. Bir satıra tıklayınca ayrıntısı açılır.
+* Bulguların birbiriyle karşılaştırması.
+* Özet sayılar ve verdiğin kararlar.
+* Sonuçları vaka olarak saklar.
+* Rapor biçimini seçip dosyaya kaydeder.
+### Yanıt vermeyen siteler
+!problem
+* "Sonuçsuz" sekmesi.
+* Buradaki siteler "yok" demedi, yanıt vermedi.
+* Kırmızı satırlardan birini açıp sayfaya elle bakabilirsin.
+! Program bot korumasını aşmaz. Sayfayı açıp doğrulamayı kendin geçersin.
+## meaning|Sonuçların anlamı
+= Bulundu | Site bu ad için bir hesap bildirdi. Hesabın aradığın kişiye ait olduğunu tek başına göstermez.
+= İncele | İşaret var ama kanıt zayıf. Sayfayı açmadan güvenme.
+= Eşleşme yok | Bu kontrol hesap görmedi. Hesap gizli, silinmiş veya farklı adla açılmış olabilir.
+= Belirsiz | Yanıt karar vermeye yetmedi.
+= Engellendi, Hız sınırı | Site programı durdurdu. Bir süre sonra sakin tempoda yeniden dene.
+= Hata | Siteye ulaşılamadı. Hesabın olmadığı anlamına gelmez.
+## detail|Bir bulguyu inceleme
+!detail
+* Sonucun türü.
+* Önceki ve sonraki bulguya geç veya haritaya dön.
+* Sayfayı programda ya da tarayıcıda aç, adresi kopyala, internet arşivindeki eski hallerini ara.
+- Sayfayı aç: gerçekten bir profil mi, yoksa giriş ekranı mı?
+- Fotoğraf, ad, biyografi ve konumu bildiklerinle karşılaştır.
+- "Aynı bilgi başka sitelerde de var" bölümüne bak.
+! "Sayfayı programda aç" kendi IP adresini kullanır. Tor ile yapılan aramalarda bu yüzden kapalıdır.
+## verdict|Karar, not ve kanıt
+!verdict
+* Kararın: "Eşleşiyor", "İlgisiz" veya "Emin değilim".
+* Notun. Kendiliğinden kaydedilir ve rapora girer.
+* "Kanıt sakla": sayfanın kopyasını, görüntüsünü ve SHA-256 özetini vakaya ekler.
+> En az iki bağımsız bilgi uyuşmadan "Eşleşiyor" deme. Aynı kullanıcı adı tek başına yetmez.
+## compare|Karşılaştırma
+Program bulguları kendi içinde karşılaştırır, bunun için hiçbir siteye istek göndermez. "İlgisiz" dediklerin katılmaz.
+!compare
+* Birbirine bağlantı veren profiller: güçlü ipucu.
+* Neredeyse aynı profil görselini kullanan hesaplar.
+Aşağı kaydırınca tek yönlü bağlantılar, uyuşmayan ad ve konumlar, yeni ipuçları ve zaman çizelgesi görünür.
+! Buradakiler ipucudur, kimlik kanıtı değildir.
+## case|Vakayı kaydetme ve sürdürme
+Kaydetmezsen program kapanınca sonuçlar silinir.
+!savecase
+* Vakaya anlaşılır bir ad ver.
+* Kaydet. Sonraki karar, not ve kanıtlar kendiliğinden eklenir.
+!cases
+* Vakayı kaldığın yerden açar.
+* Vakayı bütün kanıtlarıyla siler. Program önce onay ister.
+! Vakalar bilgisayarında, ayarlar klasöründeki "vakalar" içinde şifrelenmeden durur. Ortak kullanılan bilgisayarda dikkat et.
+## report|Rapor alma
+Sonuç ekranının sol altından biçimi seç ve "Raporu kaydet"e bas. Kararların ve notların rapora girer.
+= HTML | Tarayıcıda okunur. En ayrıntılı ve en kolay biçim.
+= PDF | Paylaşmak ve yazdırmak için.
+= CSV | Excel'de açılır.
+= JSON | Başka programlara aktarmak için.
+= İlişki grafiği | Bağlantıları görsel olarak gösterir.
+> "Eşleşmeyenleri de ekle" açıksa bakılan bütün siteler yazılır. Raporun sabit başlıkları motordan İngilizce gelir.
+## telegram|Telegram kanalında arama
+Herkese açık bir kanalın gönderilerinde kelime arar. Hesap gerekmez, kanal sahibine bildirim gitmez.
+!telegram
+* Kanal adı: @kanal veya t.me/kanal.
+* Aranacak kelime, ad veya numara.
+* Aramayı başlatır.
+* Bulunan gönderiler, tarih ve görüntülenme sayısıyla.
+* Daha eski gönderilerde aramayı sürdürür.
+! Özel gruplar ve kişisel sohbetler aranamaz.
+## net|IP ve alan adı
+Açık kayıtları gösterir: kayıtlı kurum, ağ, DNS, sertifikalar, tehdit listeleri. Hedefe bağlanmaz ve kapı taramaz.
+!net
+* IP adresi, ağ aralığı veya alan adı.
+* Kayıtları getirir.
+* Sonucu metin olarak kopyalar.
+* Kaç kaynağın yanıt verdiği. Ayrıntılar altındadır.
+! IP adresi bir kişiyi veya evi göstermez. Konum yaklaşıktır, başka bir şehri gösterebilir.
+## mail|E-posta başlığından IP bulma
+Sana gelen şüpheli bir postanın hangi yoldan geldiğini gösterir. Metin yalnızca bilgisayarında okunur.
+- Gmail'de postayı aç, üç noktadan "Orijinali göster"i seç ve metni kopyala. Outlook'ta "İleti kaynağını görüntüle"yi seç.
+- "IP ve alan adı" penceresinde "IP adresini bilmiyorum" bölümünü aç ve yapıştır.
+!mail
+* Başlığın tamamını buraya yapıştır.
+* Adresleri çıkarır.
+* Bulunan adresler ve ne anlama geldikleri. Altında SPF, DKIM ve DMARC sonuçları yazar.
+> DMARC "GEÇMEDİ" ise gönderen adresi taklit edilmiş olabilir. Bağlantılara tıklama.
+## settings|Dil, güncelleme ve gizlilik
+!engine
+* Dil seçimi.
+* Yeni motor sürümü var mı diye bakar.
+* Otomatik güncelleme. Güvenlik için kapalı gelir.
+* Kısa rehber ve bu kılavuz.
+= Ayarlar ve vakalar | Yalnızca bilgisayarında durur. Windows: %LOCALAPPDATA%\ConsensusGUI. macOS: ~/Library/Application Support/BeginnerOSINT. Linux: ~/.local/share/BeginnerOSINT
+= Siteler ne görür | IP adresini ve sorguladığın değeri. Gizlemek için Tor seçeneğini kullan.
+= Hesap ve anahtar | Program hiçbir hesabını, parolanı veya API anahtarını istemez.
+### Güncelleme neden kapalı geliyor?
+Motor, siteleri denetleyen koddur ve başka bir ekip tarafından PyPI üzerinden yayımlanır. Otomatik güncelleme açıkken yeni kod sana sorulmadan indirilip bilgisayarında çalışır. O ekibin hesabı ele geçirilirse zararlı kod da aynı yoldan gelebilir.
+- Ayda bir "Güncelleme denetle"ye bas.
+- Yeni sürüm varsa "Şimdi kur" düğmesi çıkar. Yeni çıkan sürümü kurmadan önce birkaç gün bekle.
+- Sorun yaşarsan aynı menüden önceki sürüme dön.
+! SHA-256 denetimi indirmenin bozulmadığını gösterir, kodun güvenilir olduğunu kanıtlamaz. Otomatik güncellemeyi yalnızca bu riski kabul ediyorsan aç.
+## ethics|Doğru ve yasal kullanım
+- Yalnızca kendi hesapların, izin aldığın kişiler veya yetkili bir araştırma için kullan.
+- Taciz, takip, ifşa ve kimlik avı için kullanma.
+- KVKK, GDPR ve sitelerin koşullarına uymak senin sorumluluğundadır.
+- Gerekenden fazla kişisel bilgi toplama, işin bitince vakayı sil.
+- Bir eşleşmeyi kanıt gibi sunma. Kaynağını ve tarihini yaz.
+## faq|Sorun giderme
+? Hiç bulgu çıkmadı. | Adın yazılışını denetle, "Kategori" veya "Her yer" kapsamını dene, "Sonuçsuz" sekmesindeki siteleri elle aç.
+? Çok fazla hata veya hız sınırı var. | Tempoyu "Sakin" yap ve bir süre sonra yeniden dene. VPN kullanıyorsan kapatıp dene.
+? Çok fazla sonuç var. | "Yanlış eşleşmeyi sına"yı aç, kapsamı daralt ve ilgisizleri işaretle.
+? Sayfa bot doğrulaması istiyor. | Açılan pencerede doğrulamayı kendin geç, sayfa devam eder.
+? Tor ile hiçbir şey çalışmıyor. | Tor'un açık ve 9050 kapısında olduğunu denetle. Tor Browser varsayılan olarak 9150 kapısını kullanır, bu yüzden Tor hizmetini ayrıca çalıştırman gerekir.
+? Program açılmıyor. | Windows: ZIP'in tamamını çıkar, EXE tek başına çalışmaz. Microsoft Edge WebView2 kurulu olmalı. macOS: ilk açılış internet ister. Linux: .deb paketini kullan. Ayrıntı ilk bölümde.
+? Kapatırken uyarı çıktı. | Sonuçlar kaydedilmemiş. "Vakayı kaydet"i seç ya da kaydetmeden kapat.
+## words|Sözlük
+= OSINT | Herkese açık kaynaklardan bilgi toplama ve değerlendirme.
+= Motor | Siteleri denetleyen Consensus yazılımı.
+= Kontrol | Tek bir sitede yapılan tek bir sorgu.
+= Vaka | Bir aramanın sonuçları, kararları, notları ve kanıtları.
+= SHA-256 özeti | Dosyanın parmak izi. Dosya değişirse özet de değişir.
+= RDAP | IP ve alan adlarının resmî kayıt bilgisi.
+= SPF, DKIM, DMARC | Gönderen adresinin taklit edilip edilmediğini denetleyen posta kuralları.

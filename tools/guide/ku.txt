@@ -1,0 +1,222 @@
+@title Rêbera Bikaranînê ya Beginner OSINT
+@lead Lêkolîna çavkaniyên vekirî ji bo navê bikarhêner, nav û paşnav, e-peyam, telefon, IP û domain. Her ekran bi wêne û ravekirinên bi hejmar tê vegotin.
+@note Hemû hesab, navnîşan û encamên di wêneyan de daneyên mînak ên çêkirî ne.
+@toc Naverok
+@steps Gav bi gav
+@flow Bigere|Çi û li ku|Binirxîne|Rûpelê veke|Piştrast bike|Agahiya duyem|Tomar bike|Doz û rapor
+## open|Vekirina bernameyê
+= Windows | Li ser ZIPê rast-klîk bike û "Extract All" hilbijêre. Di peldanka nû de du caran li BeginnerOSINT bitikîne. Heke hişyariya şîn derkeve, "More info" û paşê "Run anyway" hilbijêre.
+= macOS | ZIPê veke û du caran li "Beginner OSINT.command" bitikîne. Heke Mac asteng bike, di System Settings, Privacy & Security de "Open Anyway" bitikîne. Vekirina yekem tiştên pêwîst dadixe û dikare çend deqeyan bidome.
+= Ubuntu, Debian, Mint | Du caran li pelê .deb bitikîne û saz bike. Bername di menuya sepanan de bi navê "Beginner OSINT" derdikeve.
+= Linuxên din | Pelê .tar.gz derxe û pelê kur.sh ê di peldankê de carekê bixebitîne. Bername li menuya sepanan tê zêdekirin.
+! Hişyariyê tenê heke te pel ji rûpela fermî daxistibe derbas bike. Kopiyên ku ji kesên din tên veneke.
+## start|Vekirina yekem û ziman
+Dema bername cara yekem vedibe, mercên bikaranînê nîşan dide. Bêyî pejirandinê lêgerîn nayê kirin.
+!terms
+* Zimanê navrûyê hilbijêre: Türkçe, English an Kurdî.
+* Mercan bixwîne û bişkoja pejirandinê veke.
+* Bi "Qebûl bike û dest pê bike" têkeve bernameyê.
+> Tu dikarî paşê ziman ji darikê jorîn biguherînî. Encamên te nayên jêbirin û hilbijartin tê bibîranîn.
+## home|Ekrana sereke
+Lêgerîn bi sê pirsan tê amadekirin: tu li çi digerî, li ku û çawa.
+!home
+* Beş: lêgerîna nû, dozên tomarkirî, lêgerîna di kanala Telegramê de, IP û domain.
+* Rewşa nûkirinê, menuya motorê, ziman, rêber û derbar.
+* Cureyê agahiya ku tu lê digerî.
+* Nirxa ku dê bê gerîn. Li binê wê dinivîse ka navê bikarhêner çiqas cihêker e.
+* Çarçoveya lêgerînê.
+* Lîsteya platforman. Hejmar nîşan dide ka li wê platformê çend kontrol hene.
+* Lêgerînê dest pê dike. Li jorê wê hejmara kontrolan û dema texmînî heye.
+- "Navê bikarhêner" hilbijêre û navî binivîse. Nîşana @ ne pêwîst e.
+- Çarçoveyê hilbijêre. Ji bo cara yekem "Yek platform" ya herî hêsan e.
+- "Lêgerînê dest pê bike" bitikîne.
+## platform|Lêgerîna di platformekê de
+Tenê kontrolên platformên ku te hilbijartine dixebitin, ji malperên din re daxwaz naçe. Bilez e û xwendina encamê hêsan e.
+!platform
+* Navê platform an malperê binivîse û lîsteyê teng bike.
+* Lîsteyê li gorî kategoriyê parzûn bike.
+* Yên ku te hilbijartine. Ji bo rakirinê li ser bitikîne.
+* Ji bo zêdekirinê bitikîne. Tu dikarî herî zêde 50 platforman hilbijêrî.
+> Li platformên ku "tenê girêdan" lê dinivîse kontrola xweber tune. Bername girêdanên ku tu bi destan vekî amade dike.
+## scope|Kategorî û her der
+Kategorî hemû malperên qadekê digere. "Her der" hemû katalogê digire nav xwe.
+!category
+* "Kategorî" hilbijêre.
+* Qadê hilbijêre. Hejmara li jêr hejmara kontrolan e.
+Heke çarçove mezin be, bername kûrahiyê jî dipirse:
+!all
+* 300 kontrolên herî naskirî: nêzîkî deqîqeyekê. Ji bo piraniya lêgerînan bes e.
+* Hemû: tu malperê derbas nake, dirêj dikişîne.
+* Lêgerîna fireh: bi hezaran malperên forum û civakan zêde dike.
+* Berî destpêkirinê li vir li hejmara kontrolan û demê binêre.
+## name|Lêgerîna bi nav û paşnav
+Bername ji nav û paşnavê navên gengaz ên bikarhêner çêdike. Tu hildibijêrî ka kîjan bên gerîn.
+!name
+* "Nav û paşnav" hilbijêre.
+* Navî binivîse. Heke bixwazî sala jidayikbûnê zêde bike.
+* Navên ku dê bên gerîn nîşan bike, herî zêde 8.
+* Li vir xuya dike ku dê çend nav bên gerîn.
+! Dibe ku hesabê hatî dîtin yê kesekî bi temamî cuda be ku heman navî hildigire. Her dîtinê bi agahiyeke duyem piştrast bike.
+## email|Lêgerîna bi e-peyamê
+Li hesabên ku bi navnîşanê hatine vekirin, li pêristên mifteyên giştî û li ORCIDê tê nihêrîn. Kontrolên ku dikarin agahdariyê ji xwediyê navnîşanê re bişînin girtî ne.
+!email
+* "E-peyam" hilbijêre.
+* Navnîşanê bi temamî binivîse.
+* Ravekirina kurt a vî cureyê lêgerînê.
+* Hejmara kontrolan û dem.
+> Li pêristên mifteyan û ORCIDê tenê di çarçoveya "Her der" de tê nihêrîn.
+## phone|Hejmara telefonê
+Hejmarê bi + û koda welêt binivîse. Dema lêgerîn diqede, "Karta hejmarê" vedibe.
+!phone
+* Yên ku ji hejmarê bi teqezî tên zanîn: derbasdarî, welat, cureyê xetê.
+* Rêza ku ji bo dîtina agahiya li ser webê weşandî tê şopandin.
+* Motorên lêgerînê yên ku hejmarê bi nivîsên cuda digerin.
+- Bişkoja motoreke lêgerînê bitikîne û di paceya vebûyî de encama têkildar veke.
+- Vegere bernameyê û "Agahiyê ji rûpela vekirî bigire" bitikîne.
+- Agahiya zêdekirî di çavkaniya wê de piştrast bike.
+! Çavkaniyeke giştî ya pêbawer ku nav an cihê xwediyê hejmarê bide tune. Derziya nexşeyê ya di malperan de tenê nîvê welêt e.
+## options|Mîhengên lêgerînê
+Mîhengên amade ji bo piraniya lêgerînan guncaw in. Qezenc û kêmasiya her vebijarkê li kêlekê dinivîse.
+!options
+* Lez: di heman demê de ji çend malperan tê pirsîn. Heke gelek asteng derkevin "Aram" hilbijêre.
+* Profîlan bi hûrgilî bixwîne: jînenîgarî, girêdan û navên berê kom dike, wêneyên profîlan berawird dike.
+* Lihevhatinên şaş biceribîne: heman kontrolê bi navekî çêkirî jî diceribîne.
+* Girêdanan bişopîne: navên nû yên di profîlan de jî digere.
+* Bi rêya Torê: malper navnîşana te ya IP nabînin. Divê Tor li ser porta 9050 vekirî be.
+* Malperên mezinan: malperên ji bo 18 salî û mezintir zêde dike. Tenê di çarçoveya "Her der" de xuya dike.
+## running|Di dema lêgerînê de
+Her ku encam tên, li lîsteya çepê û li nexşeyê tên zêdekirin.
+!running
+* Pêşketin.
+* Hejmarên zindî: yên hatine dîtin, yên ku divê bên nirxandin, yên li hev nayên, yên bersiv nedane.
+* Nexşe: di navendê de nirxa ku tu lê digerî, li dora wê dîtin, di xeleka derve de hemû kontrol.
+* Lêgerînê diqedîne. Encamên heta wê gavê dimînin. Bişkoja li kêlekê radiwestîne.
+* Beşa "Herika zindî" kontrolan rêz bi rêz nîşan dide.
+= Zêrîn | Dîtin
+= Sor | Çewtî, asteng an sînorê lezê
+= Qehweyî | Lihevhatin tune
+## results|Ekrana encaman
+Dema lêgerîn diqede, pêşî li beşa "Dîtin" binêre. Yên ku hûrgiliyên wan zêde ne li jor in.
+!results
+* Beş: dîtin, bê bersiv, tevahî, herika zindî.
+* Li gorî navê malperê an navnîşanê parzûn bike.
+* Dîtin. Dema tu li rêzekê ditikînî hûrgiliyên wê vedibin.
+* Berawirdkirina dîtinan bi hev re.
+* Hejmarên kurte û biryarên te.
+* Encaman wek doz diparêze.
+* Cureyê raporê hilbijêre û di pelekê de tomar bike.
+### Malperên ku bersiv nedane
+!problem
+* Beşa "Bê bersiv".
+* Malperên li vir negotin "tune", bersiv nedan.
+* Tu dikarî yek ji rêzên sor vekî û bi destan li rûpelê binêrî.
+! Bername parastina botan derbas nake. Tu rûpelê vedikî û piştrastkirinê bi xwe derbas dikî.
+## meaning|Wateya encaman
+= Hat dîtin | Malperê ji bo vî navî hesabek ragihand. Ev bi tena serê xwe nîşan nade ku hesab yê kesê ku tu lê digerî ye.
+= Binirxîne | Nîşan heye lê delîl qels e. Bêyî vekirina rûpelê bawer neke.
+= Lihevhatin tune | Vê kontrolê hesab nedît. Dibe ku nepenî, jêbirî an bi navekî din be.
+= Nediyar | Bersiv ji bo biryarê têrê nekir.
+= Hat astengkirin, Sînorê lezê | Malperê bername rawestand. Piştî demekê bi leza aram dîsa biceribîne.
+= Çewtî | Negihîşt malperê. Nayê wateya ku hesab tune.
+## detail|Nirxandina dîtinekê
+!detail
+* Cureyê encamê.
+* Derbasî dîtina berê an paşê bibe, an vegere nexşeyê.
+* Rûpelê di bernameyê an gerokê de veke, navnîşanê kopî bike, li rewşên kevn di arşîva înternetê de bigere.
+- Rûpelê veke: bi rastî profîl e, an ekrana têketinê ye?
+- Wêne, nav, jînenîgarî û cihî bi yên ku tu dizanî re berawird bike.
+- Li beşa "Heman agahî di malperên din de jî heye" binêre.
+! "Rûpelê di bernameyê de veke" navnîşana te ya IP bi kar tîne. Ji ber vê di lêgerînên bi Torê de girtî ye.
+## verdict|Biryar, têbînî û delîl
+!verdict
+* Biryara te: "Li hev tê", "Ne têkildar" an "Ne ewle me".
+* Têbîniya te. Bi xwe tê tomarkirin û dikeve raporê.
+* "Delîlê biparêze": kopiya rûpelê, wêneyê wê û kurteya SHA-256 li dozê zêde dike.
+> Heta ku herî kêm du agahiyên serbixwe li hev neyên "Li hev tê" hilnebijêre. Heman navê bikarhêner bi tena serê xwe têrê nake.
+## compare|Berawirdkirin
+Bername dîtinan bi hev re berawird dike û ji bo vê ji tu malperê re daxwaz naşîne. Yên ku te jê re "Ne têkildar" gotiye tevlî nabin.
+!compare
+* Profîlên ku girêdan dane hev: nîşaneke xurt.
+* Hesabên ku hema bêje heman wêneyê profîlê bi kar tînin.
+Dakeve jêr: girêdanên yekalî, nav û cihên ku li hev nayên, nîşanên nû û xeta demê xuya dikin.
+! Yên li vir nîşan in, ne îsbata nasnameyê ne.
+## case|Tomarkirin û berdewamkirina dozê
+Heke tu tomar nekî, dema bername bê girtin encam tên jêbirin.
+!savecase
+* Navekî zelal bide dozê.
+* Tomar bike. Biryar, têbînî û delîlên paşê bi xwe tên zêdekirin.
+!cases
+* Dozê ji cihê ku te lê hiştiye vedike.
+* Dozê bi hemû delîlên wê re jê dibe. Bername pêşî pejirandinê dixwaze.
+! Doz di kompîtura te de, di peldanka mîhengan a "vakalar" de bê şîfrekirin tên parastin. Di kompîtura hevpar de baldar be.
+## report|Girtina raporê
+Li binê çepê yê ekrana encaman cureyê hilbijêre û "Raporê tomar bike" bitikîne. Biryar û têbîniyên te dikevin raporê.
+= HTML | Di gerokê de tê xwendin. Cureyê herî bi hûrgilî û herî hêsan.
+= PDF | Ji bo parvekirin û çapkirinê.
+= CSV | Di Excelê de vedibe.
+= JSON | Ji bo veguhastina bernameyên din.
+= Grafîka têkiliyan | Girêdanan bi dîtbarî nîşan dide.
+> Heke "Yên ku li hev nayên jî zêde bike" vekirî be, hemû malperên kontrolkirî tên nivîsandin. Sernavên sabît ên raporê ji motorê bi îngilîzî tên.
+## telegram|Lêgerîna di kanala Telegramê de
+Di weşanên kanaleke giştî de li peyvekê digere. Hesab ne pêwîst e, agahdarî ji xwediyê kanalê re naçe.
+!telegram
+* Navê kanalê: @kanal an t.me/kanal.
+* Peyv, nav an hejmara ku dê bê gerîn.
+* Lêgerînê dest pê dike.
+* Weşanên hatine dîtin, bi dîrok û hejmara dîtinan.
+* Lêgerînê di weşanên kevntir de berdewam dike.
+! Komên taybet û sohbetên kesane nayên gerîn.
+## net|IP û domain
+Tomarên giştî nîşan dide: saziya tomarkirî, tor, DNS, sertîfîka, lîsteyên gefan. Bi armancê ve girê nade û li portan nagere.
+!net
+* Navnîşana IP, rêzeya torê an domain.
+* Tomaran tîne.
+* Encamê wek nivîs kopî dike.
+* Çend çavkaniyan bersiv daye. Hûrgilî li jêr in.
+! Navnîşana IP kesekî an malekê nîşan nade. Cih texmînî ye û dibe ku bajarekî din nîşan bide.
+## mail|Dîtina IPyê ji sernavê e-peyamê
+Nîşan dide ka e-peyameke bi guman bi kîjan rêyê gihîştiye te. Nivîs tenê di kompîtura te de tê xwendin.
+- Di Gmailê de e-peyamê veke, ji sê xalan "Show original" hilbijêre û nivîsê kopî bike. Di Outlookê de "View message source" hilbijêre.
+- Di paceya "IP û domain" de beşa "Ez navnîşana IP nizanim" veke û pê ve bike.
+!mail
+* Hemû sernavî li vir pê ve bike.
+* Navnîşanan derdixe.
+* Navnîşanên hatine dîtin û wateya wan. Li jêr encamên SPF, DKIM û DMARC hene.
+> Heke DMARC "DERBAS NEBÛ" be, dibe ku navnîşana şander hatibe teqlîdkirin. Li girêdanan netikîne.
+## settings|Ziman, nûkirin û nepenî
+!engine
+* Hilbijartina zimên.
+* Dinêre ka guhertoyeke nû ya motorê heye.
+* Nûkirina xweber. Ji bo ewlehiyê girtî tê.
+* Rêbera kurt û ev rêber.
+= Mîheng û doz | Tenê di kompîtura te de dimînin. Windows: %LOCALAPPDATA%\ConsensusGUI. macOS: ~/Library/Application Support/BeginnerOSINT. Linux: ~/.local/share/BeginnerOSINT
+= Malper çi dibînin | Navnîşana te ya IP û nirxa ku tu lê digerî. Ji bo veşartina IPyê vebijarka Torê bi kar bîne.
+= Hesab û mifte | Bername tu carî hesab, şîfre an mifteyên API yên te naxwaze.
+### Çima nûkirin girtî tê?
+Motor koda ku malperan kontrol dike ye û tîmeke din wê li ser PyPI diweşîne. Dema nûkirina xweber vekirî be, koda nû bêyî ku ji te were pirsîn tê daxistin û li ser kompîtura te dixebite. Heke hesabê wê tîmê bikeve destê kesekî din, koda zirardar jî dikare bi heman rêyê were.
+- Mehê carekê "Li nûkirinê binêre" bitikîne.
+- Heke guhertoyeke nû hebe, bişkoja "Niha saz bike" derdikeve. Berî sazkirina guhertoya ku nû derketiye çend rojan bisekine.
+- Heke pirsgirêk derkeve, ji heman menuyê vegere guhertoya berê.
+! Kontrola SHA-256 nîşan dide ku daxistin xera nebûye, lê îsbat nake ku kod pêbawer e. Nûkirina xweber tenê heke tu vê xetereyê qebûl bikî veke.
+## ethics|Bikaranîna rast û qanûnî
+- Tenê ji bo hesabên xwe, kesên ku destûr dane te an lêkolîneke bi destûr bi kar bîne.
+- Ji bo tacîz, şopandina kesan, eşkerekirina agahiyên taybet û phishingê bi kar neyne.
+- Lihevhatina bi KVKK, GDPR û mercên malperan re berpirsiyariya te ye.
+- Ji ya pêwîst zêdetir agahiyên kesane kom neke, dema karê te qediya dozê jê bibe.
+- Lihevhatinekê wek îsbat pêşkêş neke. Çavkanî û dîroka wê binivîse.
+## faq|Çareserkirina pirsgirêkan
+? Tu dîtin derneket. | Nivîsa navî kontrol bike, çarçoveya "Kategorî" an "Her der" biceribîne, malperên di beşa "Bê bersiv" de bi destan veke.
+? Pir çewtî an sînorê lezê heye. | Lezê bike "Aram" û piştî demekê dîsa biceribîne. Heke tu VPN bi kar tînî, bêyî wê biceribîne.
+? Pir encam hene. | "Lihevhatinên şaş biceribîne" veke, çarçoveyê teng bike û yên ne têkildar nîşan bike.
+? Rûpel piştrastkirina botan dixwaze. | Di paceya vebûyî de piştrastkirinê bi xwe derbas bike, rûpel berdewam dike.
+? Bi Torê tiştek naxebite. | Kontrol bike ka Tor li ser porta 9050 vekirî ye. Tor Browser bi xwerû porta 9150 bi kar tîne, ji ber vê divê tu xizmeta Torê cuda bixebitînî.
+? Bername venabe. | Windows: hemû ZIPê derxe, EXE bi tenê naxebite. Divê Microsoft Edge WebView2 sazkirî be. macOS: vekirina yekem înternetê dixwaze. Linux: pakêta .deb bi kar bîne. Hûrgilî di beşa yekem de ne.
+? Dema girtinê hişyarî derket. | Encam nehatine tomarkirin. "Dozê tomar bike" hilbijêre an bê tomarkirin bigire.
+## words|Ferhengok
+= OSINT | Komkirin û nirxandina agahiyan ji çavkaniyên giştî.
+= Motor | Nivîsbariya Consensus a ku malperan kontrol dike.
+= Kontrol | Pirsek li malperekê.
+= Doz | Encam, biryar, têbînî û delîlên lêgerînekê.
+= Kurteya SHA-256 | Şopa tiliyê ya pelê. Heke pel biguhere, kurte jî diguhere.
+= RDAP | Agahiya fermî ya tomarkirina IP û domainan.
+= SPF, DKIM, DMARC | Rêgezên posteyê ku kontrol dikin ka navnîşana şander hatiye teqlîdkirin.

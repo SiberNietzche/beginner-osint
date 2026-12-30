@@ -1,0 +1,40 @@
+# macOS paketini alıcı gibi açar, başlatıcıyı çalıştırır ve gerçek pencereyi sürer.
+name: mac
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Başlatıcı
+        run: |
+          cp "tools/dist/mac/Beginner OSINT.command" . && chmod +x *.command
+          sw_vers
+          ("./Beginner OSINT.command" > launch.log 2>&1 &)
+          for i in $(seq 150); do pgrep -f app/main.py >/dev/null && break; sleep 2; done
+          sleep 12; cat launch.log
+          pgrep -f app/main.py && echo "başlatıcı programı açtı"
+          mkdir -p shots; screencapture -x shots/masaustu.png || true
+          pkill -f app/main.py
+      - name: Pencere denemesi
+        run: |
+          "$HOME/Library/Application Support/BeginnerOSINT/runtime/venv/bin/python" -B tests/live_window.py shots 2>&1 | tee window.log
+          exit ${PIPESTATUS[0]}
+      - name: Otomatik testler
+        if: always()
+        run: |
+          for t in i18n security updater worker enrich phonecard insight netinfo iptext cases; do
+            "$HOME/Library/Application Support/BeginnerOSINT/runtime/venv/bin/python" -B tests/test_$t.py > t.log 2>&1 && echo "$t tamam" || { echo "$t HATA"; tail -15 t.log; bad=1; }
+          done; exit ${bad:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.os }}
+          path: shots

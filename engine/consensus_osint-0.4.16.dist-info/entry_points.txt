@@ -1,0 +1,2 @@
+[console_scripts]
+consensus = consensus_osint.cli:main

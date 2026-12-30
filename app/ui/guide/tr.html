@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:">
+<title>Beginner OSINT Kullanım Kılavuzu</title><link rel="icon" href="data:,"><link rel="stylesheet" href="guide.css"></head><body>
+<nav><div class="langs"><a href="tr.html" aria-current=page>Türkçe</a><a href="en.html">English</a><a href="ku.html">Kurdî</a></div><h2>İçindekiler</h2><ol><li><a href="#open">Programı açma</a></li><li><a href="#start">İlk açılış ve dil</a></li><li><a href="#home">Ana ekran</a></li><li><a href="#platform">Tek platformda arama</a></li><li><a href="#scope">Kategori ve her yer</a></li><li><a href="#name">Ad soyad ile arama</a></li><li><a href="#email">E-posta ile arama</a></li><li><a href="#phone">Telefon numarası</a></li><li><a href="#options">Arama ayarları</a></li><li><a href="#running">Tarama sürerken</a></li><li><a href="#results">Sonuç ekranı</a></li><li><a href="#meaning">Sonuçların anlamı</a></li><li><a href="#detail">Bir bulguyu inceleme</a></li><li><a href="#verdict">Karar, not ve kanıt</a></li><li><a href="#compare">Karşılaştırma</a></li><li><a href="#case">Vakayı kaydetme ve sürdürme</a></li><li><a href="#report">Rapor alma</a></li><li><a href="#telegram">Telegram kanalında arama</a></li><li><a href="#net">IP ve alan adı</a></li><li><a href="#mail">E-posta başlığından IP bulma</a></li><li><a href="#settings">Dil, güncelleme ve gizlilik</a></li><li><a href="#ethics">Doğru ve yasal kullanım</a></li><li><a href="#faq">Sorun giderme</a></li><li><a href="#words">Sözlük</a></li></ol></nav>
+<main><header><img src="../art/mark.svg" alt=""><h1>Beginner OSINT Kullanım Kılavuzu</h1><p>Kullanıcı adı, ad soyad, e-posta, telefon, IP ve alan adı için açık kaynak araştırması. Her ekran görselle ve numaralı açıklamayla anlatılır.</p><p class="note">Görsellerdeki bütün hesaplar, adresler ve sonuçlar uydurma örnek veridir.</p><ol class="flow"><li><img src="../art/search.svg" alt=""><b>Ara</b><small>Ne ve nerede</small></li><li><img src="../art/target.svg" alt=""><b>İncele</b><small>Sayfayı aç</small></li><li><img src="../art/user.svg" alt=""><b>Doğrula</b><small>İkinci bilgi</small></li><li><img src="../art/case.svg" alt=""><b>Kaydet</b><small>Vaka ve rapor</small></li></ol></header>
+<section id="open"><h2><span>1</span>Programı açma</h2>
+<dl>
+<dt>Windows</dt><dd>ZIP'e sağ tıkla, "Tümünü ayıkla"yı seç. Çıkan klasörde BeginnerOSINT dosyasına çift tıkla. Mavi uyarı çıkarsa "Ek bilgi", sonra "Yine de çalıştır".</dd>
+<dt>macOS</dt><dd>ZIP'i aç, "Beginner OSINT.command" dosyasına çift tıkla. Mac engellerse Sistem Ayarları, Gizlilik ve Güvenlik bölümünde "Yine de Aç"a bas. İlk açılış gerekenleri indirir ve birkaç dakika sürebilir.</dd>
+<dt>Ubuntu, Debian, Mint</dt><dd>.deb dosyasına çift tıkla ve kur. Program uygulama menüsünde "Beginner OSINT" adıyla çıkar.</dd>
+<dt>Diğer Linux</dt><dd>.tar.gz dosyasını çıkar, klasördeki kur.sh dosyasını bir kez çalıştır. Program uygulama menüsüne eklenir.</dd>
+</dl>
+<p class="warn">Uyarıyı yalnızca dosyayı resmî sayfadan indirdiysen geç. Başkasından gelen kopyayı açma.</p>
+</section><section id="start"><h2><span>2</span>İlk açılış ve dil</h2>
+<p>Program ilk açıldığında kullanım koşullarını gösterir. Onaylamadan arama yapılamaz.</p>
+<a class="shot" href="img/tr/terms.webp"><img src="img/tr/terms.webp" width="1360" height="860" alt="İlk açılış ve dil"></a>
+<ol class="marks">
+<li>Arayüz dilini seç: Türkçe, English veya Kurdî.</li>
+<li>Koşulları okuyup onay düğmesini aç.</li>
+<li>"Kabul et ve başla" ile programa gir.</li>
+</ol>
+<p class="tip">Dili sonradan üst çubuktan değiştirebilirsin. Sonuçların silinmez, seçim hatırlanır.</p>
+</section><section id="home"><h2><span>3</span>Ana ekran</h2>
+<p>Arama üç soruyla kurulur: ne arıyorsun, nerede arayalım, nasıl arayalım.</p>
+<a class="shot" href="img/tr/home.webp"><img src="img/tr/home.webp" width="1360" height="860" alt="Ana ekran"></a>
+<ol class="marks">
+<li>Bölümler: yeni arama, kayıtlı vakalar, Telegram kanalında arama, IP ve alan adı.</li>
+<li>Güncelleme durumu, motor menüsü, dil, rehber ve hakkında.</li>
+<li>Aradığın bilginin türü.</li>
+<li>Aranacak değer. Altında, kullanıcı adının ne kadar ayırt edici olduğu yazar.</li>
+<li>Aramanın kapsamı.</li>
+<li>Platform listesi. Yanındaki sayı, o platformda kaç kontrol olduğunu gösterir.</li>
+<li>Taramayı başlatır. Üstünde kaç kontrol yapılacağı ve tahmini süre yazar.</li>
+</ol>
+<h3>Adım adım</h3>
+<ol class="steps">
+<li>"Kullanıcı adı"nı seç ve adı yaz. Başına @ koyman gerekmez.</li>
+<li>Kapsamı seç. İlk denemede "Tek platform" en kolayıdır.</li>
+<li>"Taramayı başlat"a bas.</li>
+</ol>
+</section><section id="platform"><h2><span>4</span>Tek platformda arama</h2>
+<p>Yalnızca seçtiğin platformların kontrolleri çalışır, diğer sitelere istek gitmez. Hızlıdır ve sonucu okumak kolaydır.</p>
+<a class="shot" href="img/tr/platform.webp"><img src="img/tr/platform.webp" width="1360" height="860" alt="Tek platformda arama"></a>
+<ol class="marks">
+<li>Platform veya site adını yazarak listeyi daralt.</li>
+<li>Listeyi kategoriye göre süz.</li>
+<li>Seçtiklerin. Kaldırmak için üzerine tıkla.</li>
+<li>Eklemek için tıkla. En çok 50 platform seçebilirsin.</li>
+</ol>
+<p class="tip">"yalnızca bağlantı" yazan platformlarda otomatik kontrol yoktur. Program sana elle açacağın bağlantıları hazırlar.</p>
+</section><section id="scope"><h2><span>5</span>Kategori ve her yer</h2>
+<p>Kategori, bir alandaki bütün siteleri tarar. "Her yer" bütün kataloğu kapsar.</p>
+<a class="shot" href="img/tr/category.webp"><img src="img/tr/category.webp" width="1360" height="860" alt="Kategori ve her yer"></a>
+<ol class="marks">
+<li>"Kategori"yi seç.</li>
+<li>Alanı seç. Altındaki sayı kontrol sayısıdır.</li>
+</ol>
+<p>Kapsam büyükse program derinliği de sorar:</p>
+<a class="shot" href="img/tr/all.webp"><img src="img/tr/all.webp" width="1360" height="860" alt="Kategori ve her yer"></a>
+<ol class="marks">
+<li>En bilinen 300 kontrol: yaklaşık bir dakika. Çoğu arama için yeterlidir.</li>
+<li>Hepsi: hiçbir siteyi atlamaz, uzun sürer.</li>
+<li>Geniş arama: binlerce forum ve topluluk sitesi ekler.</li>
+<li>Başlatmadan önce toplam kontrol sayısına ve süreye buradan bak.</li>
+</ol>
+</section><section id="name"><h2><span>6</span>Ad soyad ile arama</h2>
+<p>Program ad ve soyaddan olası kullanıcı adları türetir. Hangilerinin aranacağını sen seçersin.</p>
+<a class="shot" href="img/tr/name.webp"><img src="img/tr/name.webp" width="1360" height="860" alt="Ad soyad ile arama"></a>
+<ol class="marks">
+<li>"Ad soyad"ı seç.</li>
+<li>Adı yaz. İstersen doğum yılını ekle.</li>
+<li>Aranacak adları işaretle, en çok 8.</li>
+<li>Kaç adın aranacağı burada görünür.</li>
+</ol>
+<p class="warn">Bulunan hesap aynı adı taşıyan bambaşka biri olabilir. Her bulguyu ikinci bir bilgiyle doğrula.</p>
+</section><section id="email"><h2><span>7</span>E-posta ile arama</h2>
+<p>Adresle açılmış hesaplara, açık anahtar dizinlerine ve ORCID'e bakılır. Adres sahibine bildirim gönderebilen kontroller kapalıdır.</p>
+<a class="shot" href="img/tr/email.webp"><img src="img/tr/email.webp" width="1360" height="860" alt="E-posta ile arama"></a>
+<ol class="marks">
+<li>"E-posta"yı seç.</li>
+<li>Adresi tam yaz.</li>
+<li>Bu arama türünün kısa açıklaması.</li>
+<li>Yapılacak kontrol sayısı ve süre.</li>
+</ol>
+<p class="tip">Anahtar ve ORCID dizinlerine yalnızca "Her yer" kapsamında bakılır.</p>
+</section><section id="phone"><h2><span>8</span>Telefon numarası</h2>
+<p>Numarayı + ve ülke koduyla yaz. Tarama bitince "Numara kartı" açılır.</p>
+<a class="shot" href="img/tr/phone.webp"><img src="img/tr/phone.webp" width="1360" height="860" alt="Telefon numarası"></a>
+<ol class="marks">
+<li>Numaradan kesin bilinenler: geçerlilik, ülke, hat türü.</li>
+<li>Web'de yayımlanmış bilgiyi bulmak için izlenecek sıra.</li>
+<li>Numarayı farklı yazılışlarıyla arayan arama motorları.</li>
+</ol>
+<h3>Adım adım</h3>
+<ol class="steps">
+<li>Bir arama motoru düğmesine bas ve açılan pencerede ilgili sonucu aç.</li>
+<li>Programa dönüp "Açık sayfadaki bilgiyi al"a bas.</li>
+<li>Eklenen bilgiyi kaynağında doğrula.</li>
+</ol>
+<p class="warn">Numara sahibinin adını veya konumunu veren güvenilir bir açık kaynak yoktur. Sitelerdeki harita iğnesi yalnızca ülkenin orta noktasıdır.</p>
+</section><section id="options"><h2><span>9</span>Arama ayarları</h2>
+<p>Hazır ayarlar çoğu arama için uygundur. Her seçeneğin artısı ve eksisi yanında yazar.</p>
+<a class="shot" href="img/tr/options.webp"><img src="img/tr/options.webp" width="1360" height="860" alt="Arama ayarları"></a>
+<ol class="marks">
+<li>Tempo: aynı anda kaç siteye sorulacağı. Çok engel görürsen "Sakin"i seç.</li>
+<li>Profilleri ayrıntılı oku: biyografi, bağlantı ve eski adları toplar, profil görsellerini karşılaştırır.</li>
+<li>Yanlış eşleşmeyi sına: aynı kontrolü uydurma bir adla da dener.</li>
+<li>Bağlantıları izle: profillerde geçen yeni adları da arar.</li>
+<li>Tor üzerinden: siteler IP adresini görmez. Tor'un 9050 kapısında açık olması gerekir.</li>
+<li>Yetişkin siteleri: 18 yaş üstü siteleri de ekler. Yalnızca "Her yer" kapsamında görünür.</li>
+</ol>
+</section><section id="running"><h2><span>10</span>Tarama sürerken</h2>
+<p>Sonuçlar geldikçe sol listeye ve haritaya eklenir.</p>
+<a class="shot" href="img/tr/running.webp"><img src="img/tr/running.webp" width="1360" height="860" alt="Tarama sürerken"></a>
+<ol class="marks">
+<li>İlerleme.</li>
+<li>Canlı sayılar: bulunan, incelenecek, eşleşmeyen, yanıt vermeyen.</li>
+<li>Harita: ortada aradığın değer, çevresinde bulgular, dış halkada bütün kontroller.</li>
+<li>Taramayı durdurur. O ana kadarki sonuçlar kalır. Yanındaki düğme duraklatır.</li>
+<li>"Canlı akış" sekmesi yapılan kontrolleri satır satır gösterir.</li>
+</ol>
+<dl>
+<dt>Altın</dt><dd>Bulgu</dd>
+<dt>Kırmızı</dt><dd>Hata, engel veya hız sınırı</dd>
+<dt>Kahverengi</dt><dd>Eşleşme yok</dd>
+</dl>
+</section><section id="results"><h2><span>11</span>Sonuç ekranı</h2>
+<p>Tarama bitince önce "Bulgular" sekmesine bak. Ayrıntısı çok olanlar üsttedir.</p>
+<a class="shot" href="img/tr/results.webp"><img src="img/tr/results.webp" width="1360" height="860" alt="Sonuç ekranı"></a>
+<ol class="marks">
+<li>Sekmeler: bulgular, sonuçsuz, tümü, canlı akış.</li>
+<li>Site adına veya adrese göre süz.</li>
+<li>Bulgular. Bir satıra tıklayınca ayrıntısı açılır.</li>
+<li>Bulguların birbiriyle karşılaştırması.</li>
+<li>Özet sayılar ve verdiğin kararlar.</li>
+<li>Sonuçları vaka olarak saklar.</li>
+<li>Rapor biçimini seçip dosyaya kaydeder.</li>
+</ol>
+<h3>Yanıt vermeyen siteler</h3>
+<a class="shot" href="img/tr/problem.webp"><img src="img/tr/problem.webp" width="1360" height="860" alt="Sonuç ekranı"></a>
+<ol class="marks">
+<li>"Sonuçsuz" sekmesi.</li>
+<li>Buradaki siteler "yok" demedi, yanıt vermedi.</li>
+<li>Kırmızı satırlardan birini açıp sayfaya elle bakabilirsin.</li>
+</ol>
+<p class="warn">Program bot korumasını aşmaz. Sayfayı açıp doğrulamayı kendin geçersin.</p>
+</section><section id="meaning"><h2><span>12</span>Sonuçların anlamı</h2>
+<dl>
+<dt>Bulundu</dt><dd>Site bu ad için bir hesap bildirdi. Hesabın aradığın kişiye ait olduğunu tek başına göstermez.</dd>
+<dt>İncele</dt><dd>İşaret var ama kanıt zayıf. Sayfayı açmadan güvenme.</dd>
+<dt>Eşleşme yok</dt><dd>Bu kontrol hesap görmedi. Hesap gizli, silinmiş veya farklı adla açılmış olabilir.</dd>
+<dt>Belirsiz</dt><dd>Yanıt karar vermeye yetmedi.</dd>
+<dt>Engellendi, Hız sınırı</dt><dd>Site programı durdurdu. Bir süre sonra sakin tempoda yeniden dene.</dd>
+<dt>Hata</dt><dd>Siteye ulaşılamadı. Hesabın olmadığı anlamına gelmez.</dd>
+</dl>
+</section><section id="detail"><h2><span>13</span>Bir bulguyu inceleme</h2>
+<a class="shot" href="img/tr/detail.webp"><img src="img/tr/detail.webp" width="1360" height="860" alt="Bir bulguyu inceleme"></a>
+<ol class="marks">
+<li>Sonucun türü.</li>
+<li>Önceki ve sonraki bulguya geç veya haritaya dön.</li>
+<li>Sayfayı programda ya da tarayıcıda aç, adresi kopyala, internet arşivindeki eski hallerini ara.</li>
+</ol>
+<h3>Adım adım</h3>
+<ol class="steps">
+<li>Sayfayı aç: gerçekten bir profil mi, yoksa giriş ekranı mı?</li>
+<li>Fotoğraf, ad, biyografi ve konumu bildiklerinle karşılaştır.</li>
+<li>"Aynı bilgi başka sitelerde de var" bölümüne bak.</li>
+</ol>
+<p class="warn">"Sayfayı programda aç" kendi IP adresini kullanır. Tor ile yapılan aramalarda bu yüzden kapalıdır.</p>
+</section><section id="verdict"><h2><span>14</span>Karar, not ve kanıt</h2>
+<a class="shot" href="img/tr/verdict.webp"><img src="img/tr/verdict.webp" width="1360" height="860" alt="Karar, not ve kanıt"></a>
+<ol class="marks">
+<li>Kararın: "Eşleşiyor", "İlgisiz" veya "Emin değilim".</li>
+<li>Notun. Kendiliğinden kaydedilir ve rapora girer.</li>
+<li>"Kanıt sakla": sayfanın kopyasını, görüntüsünü ve SHA-256 özetini vakaya ekler.</li>
+</ol>
+<p class="tip">En az iki bağımsız bilgi uyuşmadan "Eşleşiyor" deme. Aynı kullanıcı adı tek başına yetmez.</p>
+</section><section id="compare"><h2><span>15</span>Karşılaştırma</h2>
+<p>Program bulguları kendi içinde karşılaştırır, bunun için hiçbir siteye istek göndermez. "İlgisiz" dediklerin katılmaz.</p>
+<a class="shot" href="img/tr/compare.webp"><img src="img/tr/compare.webp" width="1360" height="860" alt="Karşılaştırma"></a>
+<ol class="marks">
+<li>Birbirine bağlantı veren profiller: güçlü ipucu.</li>
+<li>Neredeyse aynı profil görselini kullanan hesaplar.</li>
+</ol>
+<p>Aşağı kaydırınca tek yönlü bağlantılar, uyuşmayan ad ve konumlar, yeni ipuçları ve zaman çizelgesi görünür.</p>
+<p class="warn">Buradakiler ipucudur, kimlik kanıtı değildir.</p>
+</section><section id="case"><h2><span>16</span>Vakayı kaydetme ve sürdürme</h2>
+<p>Kaydetmezsen program kapanınca sonuçlar silinir.</p>
+<a class="shot" href="img/tr/savecase.webp"><img src="img/tr/savecase.webp" width="1360" height="860" alt="Vakayı kaydetme ve sürdürme"></a>
+<ol class="marks">
+<li>Vakaya anlaşılır bir ad ver.</li>
+<li>Kaydet. Sonraki karar, not ve kanıtlar kendiliğinden eklenir.</li>
+</ol>
+<a class="shot" href="img/tr/cases.webp"><img src="img/tr/cases.webp" width="1360" height="860" alt="Vakayı kaydetme ve sürdürme"></a>
+<ol class="marks">
+<li>Vakayı kaldığın yerden açar.</li>
+<li>Vakayı bütün kanıtlarıyla siler. Program önce onay ister.</li>
+</ol>
+<p class="warn">Vakalar bilgisayarında, ayarlar klasöründeki "vakalar" içinde şifrelenmeden durur. Ortak kullanılan bilgisayarda dikkat et.</p>
+</section><section id="report"><h2><span>17</span>Rapor alma</h2>
+<p>Sonuç ekranının sol altından biçimi seç ve "Raporu kaydet"e bas. Kararların ve notların rapora girer.</p>
+<dl>
+<dt>HTML</dt><dd>Tarayıcıda okunur. En ayrıntılı ve en kolay biçim.</dd>
+<dt>PDF</dt><dd>Paylaşmak ve yazdırmak için.</dd>
+<dt>CSV</dt><dd>Excel'de açılır.</dd>
+<dt>JSON</dt><dd>Başka programlara aktarmak için.</dd>
+<dt>İlişki grafiği</dt><dd>Bağlantıları görsel olarak gösterir.</dd>
+</dl>
+<p class="tip">"Eşleşmeyenleri de ekle" açıksa bakılan bütün siteler yazılır. Raporun sabit başlıkları motordan İngilizce gelir.</p>
+</section><section id="telegram"><h2><span>18</span>Telegram kanalında arama</h2>
+<p>Herkese açık bir kanalın gönderilerinde kelime arar. Hesap gerekmez, kanal sahibine bildirim gitmez.</p>
+<a class="shot" href="img/tr/telegram.webp"><img src="img/tr/telegram.webp" width="1360" height="860" alt="Telegram kanalında arama"></a>
+<ol class="marks">
+<li>Kanal adı: @kanal veya t.me/kanal.</li>
+<li>Aranacak kelime, ad veya numara.</li>
+<li>Aramayı başlatır.</li>
+<li>Bulunan gönderiler, tarih ve görüntülenme sayısıyla.</li>
+<li>Daha eski gönderilerde aramayı sürdürür.</li>
+</ol>
+<p class="warn">Özel gruplar ve kişisel sohbetler aranamaz.</p>
+</section><section id="net"><h2><span>19</span>IP ve alan adı</h2>
+<p>Açık kayıtları gösterir: kayıtlı kurum, ağ, DNS, sertifikalar, tehdit listeleri. Hedefe bağlanmaz ve kapı taramaz.</p>
+<a class="shot" href="img/tr/net.webp"><img src="img/tr/net.webp" width="1360" height="860" alt="IP ve alan adı"></a>
+<ol class="marks">
+<li>IP adresi, ağ aralığı veya alan adı.</li>
+<li>Kayıtları getirir.</li>
+<li>Sonucu metin olarak kopyalar.</li>
+<li>Kaç kaynağın yanıt verdiği. Ayrıntılar altındadır.</li>
+</ol>
+<p class="warn">IP adresi bir kişiyi veya evi göstermez. Konum yaklaşıktır, başka bir şehri gösterebilir.</p>
+</section><section id="mail"><h2><span>20</span>E-posta başlığından IP bulma</h2>
+<p>Sana gelen şüpheli bir postanın hangi yoldan geldiğini gösterir. Metin yalnızca bilgisayarında okunur.</p>
+<ol class="steps">
+<li>Gmail'de postayı aç, üç noktadan "Orijinali göster"i seç ve metni kopyala. Outlook'ta "İleti kaynağını görüntüle"yi seç.</li>
+<li>"IP ve alan adı" penceresinde "IP adresini bilmiyorum" bölümünü aç ve yapıştır.</li>
+</ol>
+<a class="shot" href="img/tr/mail.webp"><img src="img/tr/mail.webp" width="1360" height="860" alt="E-posta başlığından IP bulma"></a>
+<ol class="marks">
+<li>Başlığın tamamını buraya yapıştır.</li>
+<li>Adresleri çıkarır.</li>
+<li>Bulunan adresler ve ne anlama geldikleri. Altında SPF, DKIM ve DMARC sonuçları yazar.</li>
+</ol>
+<p class="tip">DMARC "GEÇMEDİ" ise gönderen adresi taklit edilmiş olabilir. Bağlantılara tıklama.</p>
+</section><section id="settings"><h2><span>21</span>Dil, güncelleme ve gizlilik</h2>
+<a class="shot" href="img/tr/engine.webp"><img src="img/tr/engine.webp" width="1360" height="860" alt="Dil, güncelleme ve gizlilik"></a>
+<ol class="marks">
+<li>Dil seçimi.</li>
+<li>Yeni motor sürümü var mı diye bakar.</li>
+<li>Otomatik güncelleme. Güvenlik için kapalı gelir.</li>
+<li>Kısa rehber ve bu kılavuz.</li>
+</ol>
+<dl>
+<dt>Ayarlar ve vakalar</dt><dd>Yalnızca bilgisayarında durur. Windows: %LOCALAPPDATA%\ConsensusGUI. macOS: ~/Library/Application Support/BeginnerOSINT. Linux: ~/.local/share/BeginnerOSINT</dd>
+<dt>Siteler ne görür</dt><dd>IP adresini ve sorguladığın değeri. Gizlemek için Tor seçeneğini kullan.</dd>
+<dt>Hesap ve anahtar</dt><dd>Program hiçbir hesabını, parolanı veya API anahtarını istemez.</dd>
+</dl>
+<h3>Güncelleme neden kapalı geliyor?</h3>
+<p>Motor, siteleri denetleyen koddur ve başka bir ekip tarafından PyPI üzerinden yayımlanır. Otomatik güncelleme açıkken yeni kod sana sorulmadan indirilip bilgisayarında çalışır. O ekibin hesabı ele geçirilirse zararlı kod da aynı yoldan gelebilir.</p>
+<ol class="steps">
+<li>Ayda bir "Güncelleme denetle"ye bas.</li>
+<li>Yeni sürüm varsa "Şimdi kur" düğmesi çıkar. Yeni çıkan sürümü kurmadan önce birkaç gün bekle.</li>
+<li>Sorun yaşarsan aynı menüden önceki sürüme dön.</li>
+</ol>
+<p class="warn">SHA-256 denetimi indirmenin bozulmadığını gösterir, kodun güvenilir olduğunu kanıtlamaz. Otomatik güncellemeyi yalnızca bu riski kabul ediyorsan aç.</p>
+</section><section id="ethics"><h2><span>22</span>Doğru ve yasal kullanım</h2>
+<ol class="steps">
+<li>Yalnızca kendi hesapların, izin aldığın kişiler veya yetkili bir araştırma için kullan.</li>
+<li>Taciz, takip, ifşa ve kimlik avı için kullanma.</li>
+<li>KVKK, GDPR ve sitelerin koşullarına uymak senin sorumluluğundadır.</li>
+<li>Gerekenden fazla kişisel bilgi toplama, işin bitince vakayı sil.</li>
+<li>Bir eşleşmeyi kanıt gibi sunma. Kaynağını ve tarihini yaz.</li>
+</ol>
+</section><section id="faq"><h2><span>23</span>Sorun giderme</h2>
+<div class="faq">
+<details open><summary>Hiç bulgu çıkmadı.</summary><p>Adın yazılışını denetle, "Kategori" veya "Her yer" kapsamını dene, "Sonuçsuz" sekmesindeki siteleri elle aç.</p></details>
+<details open><summary>Çok fazla hata veya hız sınırı var.</summary><p>Tempoyu "Sakin" yap ve bir süre sonra yeniden dene. VPN kullanıyorsan kapatıp dene.</p></details>
+<details open><summary>Çok fazla sonuç var.</summary><p>"Yanlış eşleşmeyi sına"yı aç, kapsamı daralt ve ilgisizleri işaretle.</p></details>
+<details open><summary>Sayfa bot doğrulaması istiyor.</summary><p>Açılan pencerede doğrulamayı kendin geç, sayfa devam eder.</p></details>
+<details open><summary>Tor ile hiçbir şey çalışmıyor.</summary><p>Tor'un açık ve 9050 kapısında olduğunu denetle. Tor Browser varsayılan olarak 9150 kapısını kullanır, bu yüzden Tor hizmetini ayrıca çalıştırman gerekir.</p></details>
+<details open><summary>Program açılmıyor.</summary><p>Windows: ZIP'in tamamını çıkar, EXE tek başına çalışmaz. Microsoft Edge WebView2 kurulu olmalı. macOS: ilk açılış internet ister. Linux: .deb paketini kullan. Ayrıntı ilk bölümde.</p></details>
+<details open><summary>Kapatırken uyarı çıktı.</summary><p>Sonuçlar kaydedilmemiş. "Vakayı kaydet"i seç ya da kaydetmeden kapat.</p></details>
+</div>
+</section><section id="words"><h2><span>24</span>Sözlük</h2>
+<dl>
+<dt>OSINT</dt><dd>Herkese açık kaynaklardan bilgi toplama ve değerlendirme.</dd>
+<dt>Motor</dt><dd>Siteleri denetleyen Consensus yazılımı.</dd>
+<dt>Kontrol</dt><dd>Tek bir sitede yapılan tek bir sorgu.</dd>
+<dt>Vaka</dt><dd>Bir aramanın sonuçları, kararları, notları ve kanıtları.</dd>
+<dt>SHA-256 özeti</dt><dd>Dosyanın parmak izi. Dosya değişirse özet de değişir.</dd>
+<dt>RDAP</dt><dd>IP ve alan adlarının resmî kayıt bilgisi.</dd>
+<dt>SPF, DKIM, DMARC</dt><dd>Gönderen adresinin taklit edilip edilmediğini denetleyen posta kuralları.</dd>
+</dl></section></main></body></html>

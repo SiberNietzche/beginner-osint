@@ -1,0 +1,222 @@
+@title Beginner OSINT User Guide
+@lead Open source research for usernames, full names, emails, phone numbers, IPs and domains. Every screen is explained with a picture and numbered notes.
+@note All accounts, addresses and results in the pictures are made-up sample data.
+@toc Contents
+@steps Step by step
+@flow Search|What and where|Review|Open the page|Verify|Second detail|Save|Case and report
+## open|Opening the program
+= Windows | Right-click the ZIP and choose "Extract All". In the new folder, double-click BeginnerOSINT. If a blue warning appears, choose "More info", then "Run anyway".
+= macOS | Open the ZIP and double-click "Beginner OSINT.command". If the Mac blocks it, press "Open Anyway" in System Settings, Privacy & Security. The first start downloads what it needs and can take a few minutes.
+= Ubuntu, Debian, Mint | Double-click the .deb file and install it. The program appears in the application menu as "Beginner OSINT".
+= Other Linux | Extract the .tar.gz file and run kur.sh in the folder once. The program is added to the application menu.
+! Pass the warning only if you downloaded the file from the official page. Do not open copies sent by others.
+## start|First start and language
+On first start the program shows the terms of use. You cannot search until you accept them.
+!terms
+* Pick the interface language: Türkçe, English or Kurdî.
+* Read the terms and turn on the switch.
+* Enter the program with "Accept and start".
+> You can change the language later in the top bar. Your results stay, and the choice is remembered.
+## home|Main screen
+A search is built from three questions: what are you looking for, where, and how.
+!home
+* Sections: new search, saved cases, Telegram channel search, IP and domain.
+* Update status, engine menu, language, guide and about.
+* The type of information you are searching.
+* The value to search. Below it you see how distinctive the username is.
+* The scope of the search.
+* The platform list. The number shows how many checks that platform has.
+* Starts the scan. Above it are the number of checks and the estimated time.
+- Choose "Username" and type the name. You do not need the @ sign.
+- Choose the scope. "Single platform" is easiest for a first try.
+- Press "Start scan".
+## platform|Searching a single platform
+Only the checks of the platforms you pick are run; no requests go to other sites. It is fast and easy to read.
+!platform
+* Type a platform or site name to narrow the list.
+* Filter the list by category.
+* Your picks. Click one to remove it.
+* Click to add. You can pick up to 50 platforms.
+> Platforms marked "link only" have no automatic check. The program prepares links for you to open by hand.
+## scope|Category and everywhere
+A category scans all sites in one field. "Everywhere" covers the whole catalogue.
+!category
+* Choose "Category".
+* Pick the field. The number below is the number of checks.
+If the scope is large, the program also asks for the depth:
+!all
+* 300 best-known checks: about one minute. Enough for most searches.
+* All: skips no site and takes long.
+* Wide search: adds thousands of forum and community sites.
+* Check the total number of checks and the time here before you start.
+## name|Searching by full name
+The program derives possible usernames from the first and last name. You choose which ones are searched.
+!name
+* Choose "Full name".
+* Type the name. You can add the birth year.
+* Mark the names to search, up to 8.
+* Shows how many names will be searched.
+! An account found may belong to a completely different person with the same name. Verify each finding with a second detail.
+## email|Searching by email
+Looks at accounts opened with the address, public key directories and ORCID. Checks that may notify the owner are turned off.
+!email
+* Choose "Email".
+* Type the full address.
+* A short description of this search type.
+* The number of checks and the time.
+> Key directories and ORCID are checked only in the "Everywhere" scope.
+## phone|Phone number
+Write the number with + and the country code. When the scan ends, the "Number card" opens.
+!phone
+* Known for certain from the number: validity, country, line type.
+* The order to follow to find information published on the web.
+* Search engines that look for the number in its different spellings.
+- Press a search engine button and open the relevant result in the window.
+- Return to the program and press "Take info from open page".
+- Verify the added information at its source.
+! No reliable public source gives the name or location of a number's owner. The map pin on some sites is only the centre of the country.
+## options|Search settings
+The defaults suit most searches. The advantage and drawback of each option are written next to it.
+!options
+* Pace: how many sites are asked at once. Choose "Calm" if you see many blocks.
+* Read profiles in detail: collects bios, links and former names, and compares profile pictures.
+* Test for false matches: runs the same check with a made-up name too.
+* Follow links: also searches new names that appear in profiles.
+* Through Tor: sites do not see your IP address. Tor must be running on port 9050.
+* Adult sites: adds sites for people over 18. Shown only in the "Everywhere" scope.
+## running|While the scan runs
+Results are added to the list on the left and to the map as they arrive.
+!running
+* Progress.
+* Live counts: found, to review, no match, no answer.
+* Map: your search value in the centre, findings around it, and all checks in the outer ring.
+* Stops the scan. Results so far are kept. The button next to it pauses.
+* The "Live log" tab shows the checks line by line.
+= Gold | Finding
+= Red | Error, block or rate limit
+= Brown | No match
+## results|Results screen
+When the scan ends, look at the "Findings" tab first. Those with the most detail are at the top.
+!results
+* Tabs: findings, no answer, all, live log.
+* Filter by site name or address.
+* Findings. Click a row to open its details.
+* Comparison of the findings with each other.
+* Summary counts and the decisions you made.
+* Keeps the results as a case.
+* Choose a report format and save it to a file.
+### Sites that did not answer
+!problem
+* The "No answer" tab.
+* These sites did not say "none"; they did not reply.
+* Open a red row to look at the page by hand.
+! The program does not bypass bot protection. You open the page and pass the check yourself.
+## meaning|What the results mean
+= Found | The site reported an account for this name. That alone does not show it belongs to the person you are looking for.
+= Review | There is a sign, but the evidence is weak. Do not trust it without opening the page.
+= No match | This check did not see an account. It may be private, deleted or opened under another name.
+= Unclear | The reply was not enough to decide.
+= Blocked, Rate limited | The site stopped the program. Try again later at a calm pace.
+= Error | The site could not be reached. This does not mean there is no account.
+## detail|Reviewing a finding
+!detail
+* The type of result.
+* Go to the previous or next finding, or back to the map.
+* Open the page in the program or browser, copy the address, or look for old versions in the internet archive.
+- Open the page: is it really a profile, or a login screen?
+- Compare the photo, name, bio and location with what you know.
+- Look at the section "The same information appears on other sites".
+! "Open page in program" uses your own IP address. That is why it is off for searches made through Tor.
+## verdict|Decision, note and evidence
+!verdict
+* Your decision: "Match", "Unrelated" or "Not sure".
+* Your note. It is saved automatically and goes into the report.
+* "Keep evidence": adds a copy of the page, its picture and its SHA-256 hash to the case.
+> Do not choose "Match" until at least two independent details agree. The same username alone is not enough.
+## compare|Comparison
+The program compares the findings with each other and sends no request to any site for this. Those you marked "Unrelated" are left out.
+!compare
+* Profiles that link to each other: a strong clue.
+* Accounts that use almost the same profile picture.
+Scroll down for one-way links, conflicting names and locations, new leads and the timeline.
+! These are clues, not proof of identity.
+## case|Saving and continuing a case
+Unless you save, the results are deleted when the program closes.
+!savecase
+* Give the case a clear name.
+* Save. Later decisions, notes and evidence are added automatically.
+!cases
+* Opens the case where you left off.
+* Deletes the case with all its evidence. The program asks for confirmation first.
+! Cases are stored unencrypted on your computer, in the "vakalar" folder inside the settings folder. Take care on a shared computer.
+## report|Saving a report
+Choose the format at the bottom left of the results screen and press "Save report". Your decisions and notes go into the report.
+= HTML | Read in a browser. The most detailed and easiest format.
+= PDF | For sharing and printing.
+= CSV | Opens in Excel.
+= JSON | For moving data to other programs.
+= Relationship graph | Shows the links visually.
+> With "Include non-matches" on, every site checked is listed. The fixed headings of the report come from the engine in English.
+## telegram|Searching a Telegram channel
+Searches the posts of a public channel for a word. No account is needed and the channel owner is not notified.
+!telegram
+* Channel name: @channel or t.me/channel.
+* The word, name or number to search for.
+* Starts the search.
+* Posts found, with date and number of views.
+* Continues the search in older posts.
+! Private groups and personal chats cannot be searched.
+## net|IP and domain
+Shows public records: registered organisation, network, DNS, certificates, threat lists. It does not connect to the target or scan ports.
+!net
+* An IP address, network range or domain.
+* Fetches the records.
+* Copies the result as text.
+* How many sources replied. Details are below.
+! An IP address does not show a person or a home. The location is approximate and may point to another city.
+## mail|Finding an IP in an email header
+Shows the path a suspicious email took to reach you. The text is read only on your computer.
+- In Gmail, open the email, choose "Show original" from the three dots and copy the text. In Outlook, choose "View message source".
+- In the "IP and domain" window, open the section "I do not know the IP address" and paste.
+!mail
+* Paste the whole header here.
+* Extracts the addresses.
+* The addresses found and what they mean. SPF, DKIM and DMARC results are below.
+> If DMARC says "FAILED", the sender address may be forged. Do not click the links.
+## settings|Language, updates and privacy
+!engine
+* Language selection.
+* Checks whether there is a new engine version.
+* Automatic updates. Off by default for security.
+* The short guide and this guide.
+= Settings and cases | Stay on your computer only. Windows: %LOCALAPPDATA%\ConsensusGUI. macOS: ~/Library/Application Support/BeginnerOSINT. Linux: ~/.local/share/BeginnerOSINT
+= What sites see | Your IP address and the value you search. Use the Tor option to hide your IP.
+= Accounts and keys | The program never asks for your accounts, passwords or API keys.
+### Why are updates off by default?
+The engine is the code that checks the sites. Another team publishes it on PyPI. With automatic updates on, new code is downloaded and runs on your computer without asking you. If that team's account were taken over, harmful code could arrive the same way.
+- Press "Check for updates" about once a month.
+- If there is a new version, the "Install now" button appears. Wait a few days before installing a version that has just come out.
+- If something goes wrong, return to the previous version from the same menu.
+! The SHA-256 check shows that the download is not corrupted. It does not prove that the code is trustworthy. Turn automatic updates on only if you accept this risk.
+## ethics|Proper and lawful use
+- Use it only for your own accounts, people who gave you permission, or an authorised investigation.
+- Do not use it for harassment, stalking, doxxing or phishing.
+- You are responsible for complying with GDPR, KVKK and the terms of the sites.
+- Do not collect more personal information than you need, and delete the case when you are done.
+- Do not present a match as proof. Write down its source and date.
+## faq|Troubleshooting
+? There are no findings. | Check the spelling, try the "Category" or "Everywhere" scope, and open the sites in the "No answer" tab by hand.
+? There are too many errors or rate limits. | Set the pace to "Calm" and try again later. If you use a VPN, try without it.
+? There are too many results. | Turn on "Test for false matches", narrow the scope and mark the unrelated ones.
+? The page asks for a bot check. | Pass the check yourself in the window; the page then continues.
+? Nothing works through Tor. | Check that Tor is running on port 9050. Tor Browser uses port 9150 by default, so you need to run the Tor service separately.
+? The program does not open. | Windows: extract the whole ZIP, the EXE does not work alone. Microsoft Edge WebView2 must be installed. macOS: the first start needs the internet. Linux: use the .deb package. See the first section.
+? A warning appeared when closing. | The results are not saved. Choose "Save case" or close without saving.
+## words|Glossary
+= OSINT | Collecting and assessing information from public sources.
+= Engine | The Consensus software that checks the sites.
+= Check | One query on one site.
+= Case | The results, decisions, notes and evidence of one search.
+= SHA-256 hash | The fingerprint of a file. If the file changes, the hash changes.
+= RDAP | Official registration information of IPs and domains.
+= SPF, DKIM, DMARC | Mail rules that check whether a sender address is forged.

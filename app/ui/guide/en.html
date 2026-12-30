@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:">
+<title>Beginner OSINT User Guide</title><link rel="icon" href="data:,"><link rel="stylesheet" href="guide.css"></head><body>
+<nav><div class="langs"><a href="tr.html">Türkçe</a><a href="en.html" aria-current=page>English</a><a href="ku.html">Kurdî</a></div><h2>Contents</h2><ol><li><a href="#open">Opening the program</a></li><li><a href="#start">First start and language</a></li><li><a href="#home">Main screen</a></li><li><a href="#platform">Searching a single platform</a></li><li><a href="#scope">Category and everywhere</a></li><li><a href="#name">Searching by full name</a></li><li><a href="#email">Searching by email</a></li><li><a href="#phone">Phone number</a></li><li><a href="#options">Search settings</a></li><li><a href="#running">While the scan runs</a></li><li><a href="#results">Results screen</a></li><li><a href="#meaning">What the results mean</a></li><li><a href="#detail">Reviewing a finding</a></li><li><a href="#verdict">Decision, note and evidence</a></li><li><a href="#compare">Comparison</a></li><li><a href="#case">Saving and continuing a case</a></li><li><a href="#report">Saving a report</a></li><li><a href="#telegram">Searching a Telegram channel</a></li><li><a href="#net">IP and domain</a></li><li><a href="#mail">Finding an IP in an email header</a></li><li><a href="#settings">Language, updates and privacy</a></li><li><a href="#ethics">Proper and lawful use</a></li><li><a href="#faq">Troubleshooting</a></li><li><a href="#words">Glossary</a></li></ol></nav>
+<main><header><img src="../art/mark.svg" alt=""><h1>Beginner OSINT User Guide</h1><p>Open source research for usernames, full names, emails, phone numbers, IPs and domains. Every screen is explained with a picture and numbered notes.</p><p class="note">All accounts, addresses and results in the pictures are made-up sample data.</p><ol class="flow"><li><img src="../art/search.svg" alt=""><b>Search</b><small>What and where</small></li><li><img src="../art/target.svg" alt=""><b>Review</b><small>Open the page</small></li><li><img src="../art/user.svg" alt=""><b>Verify</b><small>Second detail</small></li><li><img src="../art/case.svg" alt=""><b>Save</b><small>Case and report</small></li></ol></header>
+<section id="open"><h2><span>1</span>Opening the program</h2>
+<dl>
+<dt>Windows</dt><dd>Right-click the ZIP and choose "Extract All". In the new folder, double-click BeginnerOSINT. If a blue warning appears, choose "More info", then "Run anyway".</dd>
+<dt>macOS</dt><dd>Open the ZIP and double-click "Beginner OSINT.command". If the Mac blocks it, press "Open Anyway" in System Settings, Privacy &amp; Security. The first start downloads what it needs and can take a few minutes.</dd>
+<dt>Ubuntu, Debian, Mint</dt><dd>Double-click the .deb file and install it. The program appears in the application menu as "Beginner OSINT".</dd>
+<dt>Other Linux</dt><dd>Extract the .tar.gz file and run kur.sh in the folder once. The program is added to the application menu.</dd>
+</dl>
+<p class="warn">Pass the warning only if you downloaded the file from the official page. Do not open copies sent by others.</p>
+</section><section id="start"><h2><span>2</span>First start and language</h2>
+<p>On first start the program shows the terms of use. You cannot search until you accept them.</p>
+<a class="shot" href="img/en/terms.webp"><img src="img/en/terms.webp" width="1360" height="860" alt="First start and language"></a>
+<ol class="marks">
+<li>Pick the interface language: Türkçe, English or Kurdî.</li>
+<li>Read the terms and turn on the switch.</li>
+<li>Enter the program with "Accept and start".</li>
+</ol>
+<p class="tip">You can change the language later in the top bar. Your results stay, and the choice is remembered.</p>
+</section><section id="home"><h2><span>3</span>Main screen</h2>
+<p>A search is built from three questions: what are you looking for, where, and how.</p>
+<a class="shot" href="img/en/home.webp"><img src="img/en/home.webp" width="1360" height="860" alt="Main screen"></a>
+<ol class="marks">
+<li>Sections: new search, saved cases, Telegram channel search, IP and domain.</li>
+<li>Update status, engine menu, language, guide and about.</li>
+<li>The type of information you are searching.</li>
+<li>The value to search. Below it you see how distinctive the username is.</li>
+<li>The scope of the search.</li>
+<li>The platform list. The number shows how many checks that platform has.</li>
+<li>Starts the scan. Above it are the number of checks and the estimated time.</li>
+</ol>
+<h3>Step by step</h3>
+<ol class="steps">
+<li>Choose "Username" and type the name. You do not need the @ sign.</li>
+<li>Choose the scope. "Single platform" is easiest for a first try.</li>
+<li>Press "Start scan".</li>
+</ol>
+</section><section id="platform"><h2><span>4</span>Searching a single platform</h2>
+<p>Only the checks of the platforms you pick are run; no requests go to other sites. It is fast and easy to read.</p>
+<a class="shot" href="img/en/platform.webp"><img src="img/en/platform.webp" width="1360" height="860" alt="Searching a single platform"></a>
+<ol class="marks">
+<li>Type a platform or site name to narrow the list.</li>
+<li>Filter the list by category.</li>
+<li>Your picks. Click one to remove it.</li>
+<li>Click to add. You can pick up to 50 platforms.</li>
+</ol>
+<p class="tip">Platforms marked "link only" have no automatic check. The program prepares links for you to open by hand.</p>
+</section><section id="scope"><h2><span>5</span>Category and everywhere</h2>
+<p>A category scans all sites in one field. "Everywhere" covers the whole catalogue.</p>
+<a class="shot" href="img/en/category.webp"><img src="img/en/category.webp" width="1360" height="860" alt="Category and everywhere"></a>
+<ol class="marks">
+<li>Choose "Category".</li>
+<li>Pick the field. The number below is the number of checks.</li>
+</ol>
+<p>If the scope is large, the program also asks for the depth:</p>
+<a class="shot" href="img/en/all.webp"><img src="img/en/all.webp" width="1360" height="860" alt="Category and everywhere"></a>
+<ol class="marks">
+<li>300 best-known checks: about one minute. Enough for most searches.</li>
+<li>All: skips no site and takes long.</li>
+<li>Wide search: adds thousands of forum and community sites.</li>
+<li>Check the total number of checks and the time here before you start.</li>
+</ol>
+</section><section id="name"><h2><span>6</span>Searching by full name</h2>
+<p>The program derives possible usernames from the first and last name. You choose which ones are searched.</p>
+<a class="shot" href="img/en/name.webp"><img src="img/en/name.webp" width="1360" height="860" alt="Searching by full name"></a>
+<ol class="marks">
+<li>Choose "Full name".</li>
+<li>Type the name. You can add the birth year.</li>
+<li>Mark the names to search, up to 8.</li>
+<li>Shows how many names will be searched.</li>
+</ol>
+<p class="warn">An account found may belong to a completely different person with the same name. Verify each finding with a second detail.</p>
+</section><section id="email"><h2><span>7</span>Searching by email</h2>
+<p>Looks at accounts opened with the address, public key directories and ORCID. Checks that may notify the owner are turned off.</p>
+<a class="shot" href="img/en/email.webp"><img src="img/en/email.webp" width="1360" height="860" alt="Searching by email"></a>
+<ol class="marks">
+<li>Choose "Email".</li>
+<li>Type the full address.</li>
+<li>A short description of this search type.</li>
+<li>The number of checks and the time.</li>
+</ol>
+<p class="tip">Key directories and ORCID are checked only in the "Everywhere" scope.</p>
+</section><section id="phone"><h2><span>8</span>Phone number</h2>
+<p>Write the number with + and the country code. When the scan ends, the "Number card" opens.</p>
+<a class="shot" href="img/en/phone.webp"><img src="img/en/phone.webp" width="1360" height="860" alt="Phone number"></a>
+<ol class="marks">
+<li>Known for certain from the number: validity, country, line type.</li>
+<li>The order to follow to find information published on the web.</li>
+<li>Search engines that look for the number in its different spellings.</li>
+</ol>
+<h3>Step by step</h3>
+<ol class="steps">
+<li>Press a search engine button and open the relevant result in the window.</li>
+<li>Return to the program and press "Take info from open page".</li>
+<li>Verify the added information at its source.</li>
+</ol>
+<p class="warn">No reliable public source gives the name or location of a number's owner. The map pin on some sites is only the centre of the country.</p>
+</section><section id="options"><h2><span>9</span>Search settings</h2>
+<p>The defaults suit most searches. The advantage and drawback of each option are written next to it.</p>
+<a class="shot" href="img/en/options.webp"><img src="img/en/options.webp" width="1360" height="860" alt="Search settings"></a>
+<ol class="marks">
+<li>Pace: how many sites are asked at once. Choose "Calm" if you see many blocks.</li>
+<li>Read profiles in detail: collects bios, links and former names, and compares profile pictures.</li>
+<li>Test for false matches: runs the same check with a made-up name too.</li>
+<li>Follow links: also searches new names that appear in profiles.</li>
+<li>Through Tor: sites do not see your IP address. Tor must be running on port 9050.</li>
+<li>Adult sites: adds sites for people over 18. Shown only in the "Everywhere" scope.</li>
+</ol>
+</section><section id="running"><h2><span>10</span>While the scan runs</h2>
+<p>Results are added to the list on the left and to the map as they arrive.</p>
+<a class="shot" href="img/en/running.webp"><img src="img/en/running.webp" width="1360" height="860" alt="While the scan runs"></a>
+<ol class="marks">
+<li>Progress.</li>
+<li>Live counts: found, to review, no match, no answer.</li>
+<li>Map: your search value in the centre, findings around it, and all checks in the outer ring.</li>
+<li>Stops the scan. Results so far are kept. The button next to it pauses.</li>
+<li>The "Live log" tab shows the checks line by line.</li>
+</ol>
+<dl>
+<dt>Gold</dt><dd>Finding</dd>
+<dt>Red</dt><dd>Error, block or rate limit</dd>
+<dt>Brown</dt><dd>No match</dd>
+</dl>
+</section><section id="results"><h2><span>11</span>Results screen</h2>
+<p>When the scan ends, look at the "Findings" tab first. Those with the most detail are at the top.</p>
+<a class="shot" href="img/en/results.webp"><img src="img/en/results.webp" width="1360" height="860" alt="Results screen"></a>
+<ol class="marks">
+<li>Tabs: findings, no answer, all, live log.</li>
+<li>Filter by site name or address.</li>
+<li>Findings. Click a row to open its details.</li>
+<li>Comparison of the findings with each other.</li>
+<li>Summary counts and the decisions you made.</li>
+<li>Keeps the results as a case.</li>
+<li>Choose a report format and save it to a file.</li>
+</ol>
+<h3>Sites that did not answer</h3>
+<a class="shot" href="img/en/problem.webp"><img src="img/en/problem.webp" width="1360" height="860" alt="Results screen"></a>
+<ol class="marks">
+<li>The "No answer" tab.</li>
+<li>These sites did not say "none"; they did not reply.</li>
+<li>Open a red row to look at the page by hand.</li>
+</ol>
+<p class="warn">The program does not bypass bot protection. You open the page and pass the check yourself.</p>
+</section><section id="meaning"><h2><span>12</span>What the results mean</h2>
+<dl>
+<dt>Found</dt><dd>The site reported an account for this name. That alone does not show it belongs to the person you are looking for.</dd>
+<dt>Review</dt><dd>There is a sign, but the evidence is weak. Do not trust it without opening the page.</dd>
+<dt>No match</dt><dd>This check did not see an account. It may be private, deleted or opened under another name.</dd>
+<dt>Unclear</dt><dd>The reply was not enough to decide.</dd>
+<dt>Blocked, Rate limited</dt><dd>The site stopped the program. Try again later at a calm pace.</dd>
+<dt>Error</dt><dd>The site could not be reached. This does not mean there is no account.</dd>
+</dl>
+</section><section id="detail"><h2><span>13</span>Reviewing a finding</h2>
+<a class="shot" href="img/en/detail.webp"><img src="img/en/detail.webp" width="1360" height="860" alt="Reviewing a finding"></a>
+<ol class="marks">
+<li>The type of result.</li>
+<li>Go to the previous or next finding, or back to the map.</li>
+<li>Open the page in the program or browser, copy the address, or look for old versions in the internet archive.</li>
+</ol>
+<h3>Step by step</h3>
+<ol class="steps">
+<li>Open the page: is it really a profile, or a login screen?</li>
+<li>Compare the photo, name, bio and location with what you know.</li>
+<li>Look at the section "The same information appears on other sites".</li>
+</ol>
+<p class="warn">"Open page in program" uses your own IP address. That is why it is off for searches made through Tor.</p>
+</section><section id="verdict"><h2><span>14</span>Decision, note and evidence</h2>
+<a class="shot" href="img/en/verdict.webp"><img src="img/en/verdict.webp" width="1360" height="860" alt="Decision, note and evidence"></a>
+<ol class="marks">
+<li>Your decision: "Match", "Unrelated" or "Not sure".</li>
+<li>Your note. It is saved automatically and goes into the report.</li>
+<li>"Keep evidence": adds a copy of the page, its picture and its SHA-256 hash to the case.</li>
+</ol>
+<p class="tip">Do not choose "Match" until at least two independent details agree. The same username alone is not enough.</p>
+</section><section id="compare"><h2><span>15</span>Comparison</h2>
+<p>The program compares the findings with each other and sends no request to any site for this. Those you marked "Unrelated" are left out.</p>
+<a class="shot" href="img/en/compare.webp"><img src="img/en/compare.webp" width="1360" height="860" alt="Comparison"></a>
+<ol class="marks">
+<li>Profiles that link to each other: a strong clue.</li>
+<li>Accounts that use almost the same profile picture.</li>
+</ol>
+<p>Scroll down for one-way links, conflicting names and locations, new leads and the timeline.</p>
+<p class="warn">These are clues, not proof of identity.</p>
+</section><section id="case"><h2><span>16</span>Saving and continuing a case</h2>
+<p>Unless you save, the results are deleted when the program closes.</p>
+<a class="shot" href="img/en/savecase.webp"><img src="img/en/savecase.webp" width="1360" height="860" alt="Saving and continuing a case"></a>
+<ol class="marks">
+<li>Give the case a clear name.</li>
+<li>Save. Later decisions, notes and evidence are added automatically.</li>
+</ol>
+<a class="shot" href="img/en/cases.webp"><img src="img/en/cases.webp" width="1360" height="860" alt="Saving and continuing a case"></a>
+<ol class="marks">
+<li>Opens the case where you left off.</li>
+<li>Deletes the case with all its evidence. The program asks for confirmation first.</li>
+</ol>
+<p class="warn">Cases are stored unencrypted on your computer, in the "vakalar" folder inside the settings folder. Take care on a shared computer.</p>
+</section><section id="report"><h2><span>17</span>Saving a report</h2>
+<p>Choose the format at the bottom left of the results screen and press "Save report". Your decisions and notes go into the report.</p>
+<dl>
+<dt>HTML</dt><dd>Read in a browser. The most detailed and easiest format.</dd>
+<dt>PDF</dt><dd>For sharing and printing.</dd>
+<dt>CSV</dt><dd>Opens in Excel.</dd>
+<dt>JSON</dt><dd>For moving data to other programs.</dd>
+<dt>Relationship graph</dt><dd>Shows the links visually.</dd>
+</dl>
+<p class="tip">With "Include non-matches" on, every site checked is listed. The fixed headings of the report come from the engine in English.</p>
+</section><section id="telegram"><h2><span>18</span>Searching a Telegram channel</h2>
+<p>Searches the posts of a public channel for a word. No account is needed and the channel owner is not notified.</p>
+<a class="shot" href="img/en/telegram.webp"><img src="img/en/telegram.webp" width="1360" height="860" alt="Searching a Telegram channel"></a>
+<ol class="marks">
+<li>Channel name: @channel or t.me/channel.</li>
+<li>The word, name or number to search for.</li>
+<li>Starts the search.</li>
+<li>Posts found, with date and number of views.</li>
+<li>Continues the search in older posts.</li>
+</ol>
+<p class="warn">Private groups and personal chats cannot be searched.</p>
+</section><section id="net"><h2><span>19</span>IP and domain</h2>
+<p>Shows public records: registered organisation, network, DNS, certificates, threat lists. It does not connect to the target or scan ports.</p>
+<a class="shot" href="img/en/net.webp"><img src="img/en/net.webp" width="1360" height="860" alt="IP and domain"></a>
+<ol class="marks">
+<li>An IP address, network range or domain.</li>
+<li>Fetches the records.</li>
+<li>Copies the result as text.</li>
+<li>How many sources replied. Details are below.</li>
+</ol>
+<p class="warn">An IP address does not show a person or a home. The location is approximate and may point to another city.</p>
+</section><section id="mail"><h2><span>20</span>Finding an IP in an email header</h2>
+<p>Shows the path a suspicious email took to reach you. The text is read only on your computer.</p>
+<ol class="steps">
+<li>In Gmail, open the email, choose "Show original" from the three dots and copy the text. In Outlook, choose "View message source".</li>
+<li>In the "IP and domain" window, open the section "I do not know the IP address" and paste.</li>
+</ol>
+<a class="shot" href="img/en/mail.webp"><img src="img/en/mail.webp" width="1360" height="860" alt="Finding an IP in an email header"></a>
+<ol class="marks">
+<li>Paste the whole header here.</li>
+<li>Extracts the addresses.</li>
+<li>The addresses found and what they mean. SPF, DKIM and DMARC results are below.</li>
+</ol>
+<p class="tip">If DMARC says "FAILED", the sender address may be forged. Do not click the links.</p>
+</section><section id="settings"><h2><span>21</span>Language, updates and privacy</h2>
+<a class="shot" href="img/en/engine.webp"><img src="img/en/engine.webp" width="1360" height="860" alt="Language, updates and privacy"></a>
+<ol class="marks">
+<li>Language selection.</li>
+<li>Checks whether there is a new engine version.</li>
+<li>Automatic updates. Off by default for security.</li>
+<li>The short guide and this guide.</li>
+</ol>
+<dl>
+<dt>Settings and cases</dt><dd>Stay on your computer only. Windows: %LOCALAPPDATA%\ConsensusGUI. macOS: ~/Library/Application Support/BeginnerOSINT. Linux: ~/.local/share/BeginnerOSINT</dd>
+<dt>What sites see</dt><dd>Your IP address and the value you search. Use the Tor option to hide your IP.</dd>
+<dt>Accounts and keys</dt><dd>The program never asks for your accounts, passwords or API keys.</dd>
+</dl>
+<h3>Why are updates off by default?</h3>
+<p>The engine is the code that checks the sites. Another team publishes it on PyPI. With automatic updates on, new code is downloaded and runs on your computer without asking you. If that team's account were taken over, harmful code could arrive the same way.</p>
+<ol class="steps">
+<li>Press "Check for updates" about once a month.</li>
+<li>If there is a new version, the "Install now" button appears. Wait a few days before installing a version that has just come out.</li>
+<li>If something goes wrong, return to the previous version from the same menu.</li>
+</ol>
+<p class="warn">The SHA-256 check shows that the download is not corrupted. It does not prove that the code is trustworthy. Turn automatic updates on only if you accept this risk.</p>
+</section><section id="ethics"><h2><span>22</span>Proper and lawful use</h2>
+<ol class="steps">
+<li>Use it only for your own accounts, people who gave you permission, or an authorised investigation.</li>
+<li>Do not use it for harassment, stalking, doxxing or phishing.</li>
+<li>You are responsible for complying with GDPR, KVKK and the terms of the sites.</li>
+<li>Do not collect more personal information than you need, and delete the case when you are done.</li>
+<li>Do not present a match as proof. Write down its source and date.</li>
+</ol>
+</section><section id="faq"><h2><span>23</span>Troubleshooting</h2>
+<div class="faq">
+<details open><summary>There are no findings.</summary><p>Check the spelling, try the "Category" or "Everywhere" scope, and open the sites in the "No answer" tab by hand.</p></details>
+<details open><summary>There are too many errors or rate limits.</summary><p>Set the pace to "Calm" and try again later. If you use a VPN, try without it.</p></details>
+<details open><summary>There are too many results.</summary><p>Turn on "Test for false matches", narrow the scope and mark the unrelated ones.</p></details>
+<details open><summary>The page asks for a bot check.</summary><p>Pass the check yourself in the window; the page then continues.</p></details>
+<details open><summary>Nothing works through Tor.</summary><p>Check that Tor is running on port 9050. Tor Browser uses port 9150 by default, so you need to run the Tor service separately.</p></details>
+<details open><summary>The program does not open.</summary><p>Windows: extract the whole ZIP, the EXE does not work alone. Microsoft Edge WebView2 must be installed. macOS: the first start needs the internet. Linux: use the .deb package. See the first section.</p></details>
+<details open><summary>A warning appeared when closing.</summary><p>The results are not saved. Choose "Save case" or close without saving.</p></details>
+</div>
+</section><section id="words"><h2><span>24</span>Glossary</h2>
+<dl>
+<dt>OSINT</dt><dd>Collecting and assessing information from public sources.</dd>
+<dt>Engine</dt><dd>The Consensus software that checks the sites.</dd>
+<dt>Check</dt><dd>One query on one site.</dd>
+<dt>Case</dt><dd>The results, decisions, notes and evidence of one search.</dd>
+<dt>SHA-256 hash</dt><dd>The fingerprint of a file. If the file changes, the hash changes.</dd>
+<dt>RDAP</dt><dd>Official registration information of IPs and domains.</dd>
+<dt>SPF, DKIM, DMARC</dt><dd>Mail rules that check whether a sender address is forged.</dd>
+</dl></section></main></body></html>
