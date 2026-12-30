@@ -10,10 +10,13 @@ from unittest import mock
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "app"))
+import shell  # noqa: E402
+
+shell.prepare()  # programdaki gibi ilk iş
 import enrich  # noqa: E402
 import main  # noqa: E402
 import paths  # noqa: E402
-import shell  # noqa: E402
+import updater  # noqa: E402
 
 assert paths.DEFAULTS["auto"] is False  # yeni kullanıcıda kendiliğinden güncelleme kapalı
 
@@ -66,4 +69,5 @@ async def rebinding():
         server.shutdown()
 
 asyncio.run(rebinding())
+assert updater.latest()["version"]  # güncelleme denetimi sertifikayla bağlanabiliyor
 print("BAŞARILI")

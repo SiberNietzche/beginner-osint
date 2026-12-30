@@ -26,6 +26,9 @@ def prepare():
             os.environ.pop(name, None)
             if original:
                 os.environ[name] = original
+    if not os.environ.get("SSL_CERT_FILE"):  # macOS'un cert.pem dosyasında bazı güncel kökler yok; paketteki liste kullanılır
+        import certifi
+        os.environ["SSL_CERT_FILE"] = certifi.where()
 
 
 def open_path(path):
